@@ -1,0 +1,50 @@
+xmod 0.4.5 - instalare rapida
+==============================
+
+1. Copiaza folderul addons/xmod in cstrike/addons/ (peste o versiune mai veche: pastreaza-ti configs/users.ini,
+   configs/plugins.ini si data/). ATENTIE: folderul nou addons/xmod/client/ trebuie copiat si el.
+2. In cstrike/addons/metamod/plugins.ini:
+     linux addons/xmod/dlls/xmod_mm_i386.so        (server Linux)
+     win32 addons/xmod/dlls/xmod_mm.dll            (Windows / listen server)
+3. Restart. In consola: xmod version  -> 0.4.5
+4. Jucatorii: client/cstrike/cl_dlls/client.dll NOU (Nexus 3). Vezi nexus/README.md (redenumesti client.dll-ul
+   jocului in client_orig.dll si pui client.dll-ul Nexus langa el). Cine are Nexus 2 trebuie sa-l inlocuiasca.
+
+Pachetul contine doar xmod (core, pluginurile de baza, librariile, xmod_query, Nexus). Extensiile optionale
+(Codex, ModCreator, XZombie) se instaleaza separat, ca pana acum - nu s-au schimbat.
+
+Nou in 0.4.5 - Nexus 3: NexusScript (Lua pe PC-ul jucatorului)
+--------------------------------------------------------------
+- Serverul trimite scripturi Lua care ruleaza pe PC-ul jucatorului, in fiecare frame, intr-un sandbox strict:
+  HUD-uri animate, ferestre adevarate (lib ui: window, button, list, slider, textbox, tabs, toast, tween),
+  desen 3D in lume, camera, input, sunete, particule, lumini, salvare pe PC per server (64 KB).
+- Server:  local N = require("nexus")
+           N.lua.lib("ui")                          -- libraria de ferestre
+           N.lua.file("hud", "examples/hud.lua")    -- din addons/xmod/client/
+           N.lua.send(id, "stats", { hp = 100 })    -- -> nx.receive("stats", fn) pe client
+           N.lua.on("buy", function(id, v) end)     -- <- nx.send("buy", "ak47") de pe client
+- Siguranta: fara fisiere, fara comenzi, fara cvar-uri, fara bytecode; limita de memorie (nexus_lua_mem) si de timp
+  (nexus_lua_ms, merge si in string patterns si coroutine); ESC si consola nu pot fi blocate; jucatorul poate refuza
+  tot cu nexus_lua 0. Scripturile se descarca o singura data (comprimate, verificate prin hash).
+- Demo: plugins/nexus/nexus_lua_demo.lua (de activat in configs/plugins.ini): HUD (F6), radar cu coechipierii, magazin (F7).
+- Documentatie: docs/NEXUS_LUA.md. Pentru AI: xmod_skills.md, Part II, sectiunea N11.
+- Regula de aur: clientul doar CERE. Banii, echipa, armele - le verifici mereu pe server.
+
+Nou in 0.4.4
+------------
+- precache mult mai rapid (nu mai citeste fisierul intreg): nu mai da "script timeout" la multe precache-uri.
+
+Nou in 0.4.3
+------------
+- xmod.player.strip_weapons(id) si campurile viewmodel / weaponmodel (gheare de zombi, cutite custom).
+
+Nou in 0.4.2
+------------
+- configs/plugins-*.ini si configs/extensions-*.ini sunt citite dupa plugins.ini / extensions.ini.
+- timpul petrecut in codul nativ al unei extensii nu se mai numara la xmod_script_timeout (100 ms).
+
+Din 0.4.1
+---------
+- lib/metalog.lua, lib/translator.lua, data/logs/ (NU sterge folderul - xmod nu poate crea foldere).
+
+Pentru AI: xmod_skills.md (radacina pachetului) - tot API-ul xmod.
