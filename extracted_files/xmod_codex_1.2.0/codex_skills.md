@@ -729,7 +729,7 @@ cx.field(id, "m_pActiveItem")                  -- CBaseEntity* field -> entity i
 cx.field(id, "m_hObserverTarget")              -- EHANDLE -> entity index (-1 = none/stale)
 cx.field(id, "CBaseMonster.m_flNextAttack")    -- "Class.field": look in that class (and its bases) only
 cx.field(id, "m_szAnimExtention")              -- char[] buffer -> Lua string
-local t = cx.field(id, "m_flDisplayHistory")   -- a struct (e.g. CountdownTimer) -> its ADDRESS:
+local t = cx.field(bot, "m_hurryTimer")         -- a struct (e.g. CountdownTimer in a CCSBot) -> its ADDRESS:
 cx.field(t, "CountdownTimer.m_timestamp")      --   read its members with "Struct.member" on that address
 cx.field_info(id, "m_iTeam")                   -- {class, name, type, offset (this platform), linux, windows, count, ctype}
 cx.field_list("CBasePlayer")                   -- every field incl. inherited, base classes first; or field_list(id)
