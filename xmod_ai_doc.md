@@ -2796,9 +2796,9 @@ P.sphere{ radius = 10, origin = start, mass = 7, velocity = {900, 0, 0} }
 
 ---
 
-# Part 6 — Codex 1.1: call, hook and patch native functions
+# Part 6 — Codex 1.2: call, hook and patch native functions
 
-> Overview from the wiki. The full Codex reference for an AI is `codex_skills.md` in the Codex package (`xmod_codex_1.1.0.zip`). Wiki: https://github.com/ghibolariuandrei97-del/xmod/wiki/Codex · Codex-Functions-Types · Codex-Hooks · Codex-Finding-Code · Codex-Memory-Patches · Codex-Library-Console · Codex-Recipes
+> Overview from the wiki. The full Codex reference for an AI is `codex_skills.md` in the Codex package (`xmod_codex_1.2.0.zip`). Wiki: https://github.com/ghibolariuandrei97-del/xmod/wiki/Codex · Codex-Functions-Types · Codex-Hooks · Codex-Finding-Code · Codex-Memory-Patches · Codex-Library-Console · Codex-Recipes
 
 
 **Codex** is an xmod extension (C++ Metamod plugin) that lets Lua **call, hook and patch any native function** of the game DLL, the engine or any
@@ -2811,6 +2811,41 @@ treemaps.
 
 Pages: **Codex** (this) · [Functions & Types](https://github.com/ghibolariuandrei97-del/xmod/wiki/Codex-Functions-Types) · [Hooks](https://github.com/ghibolariuandrei97-del/xmod/wiki/Codex-Hooks) · [Finding Code](https://github.com/ghibolariuandrei97-del/xmod/wiki/Codex-Finding-Code) ·
 [Memory & Patches](https://github.com/ghibolariuandrei97-del/xmod/wiki/Codex-Memory-Patches) · [Library & Console](https://github.com/ghibolariuandrei97-del/xmod/wiki/Codex-Library-Console) · [Recipes & Porting](https://github.com/ghibolariuandrei97-del/xmod/wiki/Codex-Recipes)
+
+### New in Codex 1.2 (named fields, vtables with class names, the catalog)
+
+- **Member variables by name, both platforms** (`lib/codex_pdata.lua`: every field of the ReGameDLL 5.30 classes — 322 classes,
+  1,805 fields — with its Linux and Windows byte offset, generated from the exact ReGameDLL source of build 5.30.0.814):
+  ```lua
+  local cx = require("codex")
+  cx.field(id, "m_iTeam")                       -- read (the entity's C++ class is found automatically, base classes included)
+  cx.set_field(id, "m_iAccount", 16000)         -- write
+  cx.field(id, "m_rgAmmo", 2)                   -- arrays: 0-based index, bounds checked
+  cx.field(id, "m_pActiveItem")                 -- CBaseEntity-derived pointer -> entity index (-1 = none)
+  cx.field(id, "m_hObserverTarget")             -- EHANDLE -> entity index (-1 = none / stale)
+  cx.field(id, "CBaseMonster.m_flNextAttack")   -- "Class.field" names the class
+  cx.field_info(id, "m_iTeam")                  -- {class, name, type, offset, linux, windows, count, ctype}
+  cx.field_list("CBasePlayer")                  -- every field incl. inherited ones
+  cx.class_of(id)                               -- "CBasePlayer", "CWeaponBox", "CCSBot" ...
+  ```
+  Field names are the ReGameDLL source names (`m_iTeam`, `m_iAccount`, `m_flNextAttack`, `m_rgAmmo`, `m_pActiveItem`, ...). Prefer
+  xmod's player API when it already has the value. Errors (unknown field, index out of range) raise a Lua error.
+- **Discovery natives:** `codex.vtables(module [, filter])` → `{class, addr, offset, count, slots}` for every vtable (Linux symbols,
+  **Windows RTTI** — mp.dll vtables have class names too); `codex.symbols(module, {filter, funcs, objects})` → every symbol, demangled
+  (Windows: exports); `codex.class_of(ent|ptr)` → C++ class name. New memory types for `read/write/get/set`: `string_t`, `entity`,
+  `edict`, `ehandle`.
+- **`codex_research`** (server console, plugin `codex_research.lua`): writes the whole catalog of the game DLL —
+  `data/codex_gamedata.txt` on Linux (every vtable with the vindex of every virtual function, every function with an `xref` string
+  that finds it on Windows too, entity classnames, member variables with both offsets, engine table, game DLL API) or
+  `data/codex_gamedata_windows.txt` on Windows (RTTI vtables named from the Linux file, xref functions found in mp.dll).
+  Both files for ReGameDLL 5.30.0.814 ship in the package (`data/`); the Windows one has a signature for every slot.
+  `codex_research +sigs <filter>` adds signatures. Console: `codex class <id>`, `codex field <id|class> [filter]`, `codex vtables`,
+  `codex vtable <class|id>`.
+- **Writing a definition from the catalog:** a line `[N] Class::Method(args)` → `{ conv = "thiscall", this = "entity", vindex = N,
+  args = {...} }`; a line `+off Class::Method(args)  xref "text"` → `{ conv = "thiscall", symbol = "Class::Method", xref = "text",
+  args = {...} }`; a Windows `sig "..."` → `sig = { windows = "..." }`. Windows classes with a virtual destructor have one vtable
+  slot less than on Linux (GCC emits two destructor entries): use the Windows file's index on Windows.
+- Fixed: `codex.engfunc("PrecacheModel")` / `codex.dllfunc("Spawn")` work without the `pfn` prefix.
 
 ### Mental model
 
@@ -3366,7 +3401,7 @@ Switch tabs with `tab`, `shift+tab`, `1`–`5` or `F1`–`F5`; `q` quits.
 
 Packages come from:
 - **ReHLDS, ReGameDLL_CS, Metamod-R:** the latest GitHub release of github.com/rehlds.
-- **xmod and its packages:** the repository `ghibolariuandrei97-del/xmod`. xcmd recognises the files in its root (`xmod_0.4.4.zip`, `xmod_codex_1.1.0.zip`,
+- **xmod and its packages:** the repository `ghibolariuandrei97-del/xmod`. xcmd recognises the files in its root (`xmod_0.4.4.zip`, `xmod_codex_1.2.0.zip`,
   `xmod_bots_1.0.3.zip`, `modCreator.zip`, `war3.lua`, any `name_1.2.zip` mod).
 - **HLDS:** only when you ask (`xcmd install hlds`), through SteamCMD.
 
@@ -3391,7 +3426,7 @@ library only once its file is in the repository.
 {
   "packages": [
     { "name": "xmod", "title": "xmod core", "version": "0.4.4", "file": "xmod_0.4.4.zip" },
-    { "name": "codex", "version": "1.1.0", "file": "xmod_codex_1.1.0.zip" },
+    { "name": "codex", "version": "1.2.0", "file": "xmod_codex_1.2.0.zip" },
     { "name": "xbot", "title": "xbots", "version": "1.0.3", "file": "xmod_bots_1.0.3.zip", "namespace": "bot" },
     { "name": "modcreator", "title": "ModCreator", "version": "1.0.0", "file": "modCreator.zip" },
     { "name": "war3", "title": "Warcraft 3 FT", "kind": "plugin", "version": "1.0", "file": "war3.lua",
@@ -4503,6 +4538,7 @@ codex
 ```ini
 ; Codex scripts - shipped by the Codex package (xmod loads every configs/plugins-*.ini after plugins.ini).
 codex_tools.lua            ; "codex" server console command (codex help)
+codex_research.lua         ; "codex_research" console command: catalog of every function / vtable / field (data/codex_gamedata*.txt)
 ;examples/codex_demo.lua   ; demo: GiveNamedItem hook, money limit (CODEX_README.md)
 ```
 
