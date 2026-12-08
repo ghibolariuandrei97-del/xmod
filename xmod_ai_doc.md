@@ -22,7 +22,7 @@
 | xmod core | 0.4.5 | Metamod plugin with Lua 5.4, events, Ham + ReAPI hooks, messages, storage, admin system, libraries | `xmod.*` (alias `x`) |
 | Nexus | 3.0 (built into the core) | client side: HUDs, menus, camera, input, 3D, effects; NexusScript = Lua on the player's PC | `require("nexus")`, client scripts in `addons/xmod/client/` |
 | xmod_query | built-in extension | SQLite / MySQL, HTTP(S), TCP / UDP, async | `xmod.query.*`, `require("query")` |
-| Codex | 1.1.0 | call, hook and patch any native function | `xmod.codex.*`, `require("codex")` |
+| Codex | 1.2.1 | call, hook and patch any native function; named pdata fields; vtables with class names (Windows RTTI); codex_research catalog | `xmod.codex.*`, `require("codex")` |
 | ModCreator | 1.0.0 | whole mods: entity classes, NPCs, rounds, teams, objectives, weapons | `xmod.mc.*`, `require("modcreator")` |
 | xmod_physics | 1.0.0 | Jolt rigid-body physics: map collision, objects, joints, cars, water, gravity gun | `xmod.physics.*`, `require("physics")` |
 | xbots | 1.0.3 | human-like bots, navigation graph | `xmod.bot.*` |
