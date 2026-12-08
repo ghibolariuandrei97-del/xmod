@@ -2,7 +2,7 @@
   "_readme": "Registry for xcmd (put this file in the root of the xmod GitHub repository). Every package here overrides what xcmd detects from the file names. Fields: name, title, version, kind (core|extension|mod|plugin), description, tags, file (path in the repo) or url, requires, metamod (dll base names), namespace (extension namespace), plugins (lines for configs/plugins-<name>.ini when the zip has none), order.",
   "packages": [
     { "name": "xmod", "title": "xmod core", "version": "0.4.5", "file": "xmod_0.4.5.zip" },
-    { "name": "codex", "version": "1.2.0", "file": "xmod_codex_1.2.0.zip" },
+    { "name": "codex", "version": "1.2.1", "file": "xmod_codex_1.2.1.zip" },
     { "name": "xbot", "title": "xbots", "version": "1.0.3", "file": "xmod_bots_1.0.3.zip", "namespace": "bot" },
     { "name": "modcreator", "title": "ModCreator", "version": "1.0.0", "file": "modCreator.zip" },
     { "name": "physics", "title": "xmod_physics", "kind": "extension", "version": "1.0.0", "file": "xmod_physics_1.0.0.zip",

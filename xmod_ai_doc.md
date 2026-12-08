@@ -2796,9 +2796,9 @@ P.sphere{ radius = 10, origin = start, mass = 7, velocity = {900, 0, 0} }
 
 ---
 
-# Part 6 — Codex 1.2: call, hook and patch native functions
+# Part 6 — Codex 1.2.1: call, hook and patch native functions
 
-> Overview from the wiki. The full Codex reference for an AI is `codex_skills.md` in the Codex package (`xmod_codex_1.2.0.zip`). Wiki: https://github.com/ghibolariuandrei97-del/xmod/wiki/Codex · Codex-Functions-Types · Codex-Hooks · Codex-Finding-Code · Codex-Memory-Patches · Codex-Library-Console · Codex-Recipes
+> Overview from the wiki. The full Codex reference for an AI is `codex_skills.md` in the Codex package (`xmod_codex_1.2.1.zip`). Wiki: https://github.com/ghibolariuandrei97-del/xmod/wiki/Codex · Codex-Functions-Types · Codex-Hooks · Codex-Finding-Code · Codex-Memory-Patches · Codex-Library-Console · Codex-Recipes
 
 
 **Codex** is an xmod extension (C++ Metamod plugin) that lets Lua **call, hook and patch any native function** of the game DLL, the engine or any
@@ -3401,7 +3401,7 @@ Switch tabs with `tab`, `shift+tab`, `1`–`5` or `F1`–`F5`; `q` quits.
 
 Packages come from:
 - **ReHLDS, ReGameDLL_CS, Metamod-R:** the latest GitHub release of github.com/rehlds.
-- **xmod and its packages:** the repository `ghibolariuandrei97-del/xmod`. xcmd recognises the files in its root (`xmod_0.4.4.zip`, `xmod_codex_1.2.0.zip`,
+- **xmod and its packages:** the repository `ghibolariuandrei97-del/xmod`. xcmd recognises the files in its root (`xmod_0.4.4.zip`, `xmod_codex_1.2.1.zip`,
   `xmod_bots_1.0.3.zip`, `modCreator.zip`, `war3.lua`, any `name_1.2.zip` mod).
 - **HLDS:** only when you ask (`xcmd install hlds`), through SteamCMD.
 
@@ -3426,7 +3426,7 @@ library only once its file is in the repository.
 {
   "packages": [
     { "name": "xmod", "title": "xmod core", "version": "0.4.4", "file": "xmod_0.4.4.zip" },
-    { "name": "codex", "version": "1.2.0", "file": "xmod_codex_1.2.0.zip" },
+    { "name": "codex", "version": "1.2.1", "file": "xmod_codex_1.2.1.zip" },
     { "name": "xbot", "title": "xbots", "version": "1.0.3", "file": "xmod_bots_1.0.3.zip", "namespace": "bot" },
     { "name": "modcreator", "title": "ModCreator", "version": "1.0.0", "file": "modCreator.zip" },
     { "name": "war3", "title": "Warcraft 3 FT", "kind": "plugin", "version": "1.0", "file": "war3.lua",

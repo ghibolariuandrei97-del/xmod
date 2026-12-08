@@ -1,4 +1,4 @@
-Codex gamedata - cs.so (Linux) - ReGameDLL 5.30.0.814 - generated 2026-12-07 with codex_research.lua 2.0, Codex 1.2.0
+Codex gamedata - cs.so (Linux) - ReGameDLL 5.30.0.814 - generated 2026-12-08 with codex_research.lua 2.0, Codex 1.2.1
 game:   cstrike/dlls/cs.so  size 3268 KB  build 8779cc3d  (offsets "+XXXXXX" are relative to the start of cs.so)
 note:   made with ReGameDLL 5.30.0.814 in a test engine; the Windows twin is codex_gamedata_windows.txt (mp.dll, same build)
 SUMMARY: 652 classes with vtables, 22321 virtual slots, 1690 class functions + 745 free functions (142 with an xref for Windows), 205 entity classnames, 1805 member variables, 157 engine functions, 52 game DLL API functions
@@ -26505,21 +26505,21 @@ class AttackState : BotState  (size L 60, W 60)
   L8     W8     float      m_nextDodgeStateTimestamp      float
   L12    W12    struct:CountdownTimer m_repathTimer                  class CountdownTimer
   L20    W20    float      m_scopeTimestamp               float
-  L24    W24    int        m_haveSeenEnemy                _Bool
-  L25    W25    int        m_isEnemyHidden                _Bool
+  L24    W24    bool       m_haveSeenEnemy                _Bool
+  L25    W25    bool       m_isEnemyHidden                _Bool
   L28    W28    float      m_reacquireTimestamp           float
   L32    W32    float      m_shieldToggleTimestamp        float
-  L36    W36    int        m_shieldForceOpen              _Bool
+  L36    W36    bool       m_shieldForceOpen              _Bool
   L40    W40    float      m_pinnedDownTimestamp          float
-  L44    W44    int        m_crouchAndHold                _Bool
-  L45    W45    int        m_didAmbushCheck               _Bool
-  L46    W46    int        m_dodge                        _Bool
-  L47    W47    int        m_firstDodge                   _Bool
-  L48    W48    int        m_isCoward                     _Bool
+  L44    W44    bool       m_crouchAndHold                _Bool
+  L45    W45    bool       m_didAmbushCheck               _Bool
+  L46    W46    bool       m_dodge                        _Bool
+  L47    W47    bool       m_firstDodge                   _Bool
+  L48    W48    bool       m_isCoward                     _Bool
   L52    W52    struct:CountdownTimer m_retreatTimer                 class CountdownTimer
 
 class BotBombStatusMeme : BotMeme  (size L 20, W 20)
-  L4     W4     int        m_state                        class CSGameState::BombState
+  L4     W4     struct:CSGameState::BombState m_state                        class CSGameState::BombState
   L8     W8     vec        m_pos                          class Vector
 
 class BotBombsiteStatusMeme : BotMeme  (size L 12, W 12)
@@ -26529,10 +26529,10 @@ class BotBombsiteStatusMeme : BotMeme  (size L 12, W 12)
 class BotChatterInterface  (size L 72, W 72)
   L0     W0     ptr        m_statementList                BotStatement *
   L4     W4     entity     m_me                           CCSBot *
-  L8     W8     int        m_seeAtLeastOneEnemy           _Bool
+  L8     W8     bool       m_seeAtLeastOneEnemy           _Bool
   L12    W12    float      m_timeWhenSawFirstEnemy        float
-  L16    W16    int        m_reportedEnemies              _Bool
-  L17    W17    int        m_requestedBombLocation        _Bool
+  L16    W16    bool       m_reportedEnemies              _Bool
+  L17    W17    bool       m_requestedBombLocation        _Bool
   L20    W20    int        m_pitch                        int
   L24    W24    struct:IntervalTimer m_needBackupInterval           class IntervalTimer
   L28    W28    struct:IntervalTimer m_spottedBomberInterval        class IntervalTimer
@@ -26552,19 +26552,19 @@ class BotHelpMeme : BotMeme  (size L 8, W 8)
 class BotPhrase  (size L 68, W 68)
   L0     W0     string     m_name                         char *
   L4     W4     int        m_id                           Place
-  L8     W8     int        m_isPlace                      _Bool
+  L8     W8     bool       m_isPlace                      _Bool
   L12    W12    int        m_radioEvent                   GameEventType
-  L16    W16    int        m_isImportant                  _Bool
-  L20    W20    int        m_voiceBank                    class std::vector<class std::vector<class BotSpeakable *> *>
-  L32    W32    int        m_count                        class std::vector<int>
-  L44    W44    int        m_index                        class std::vector<int>
+  L16    W16    bool       m_isImportant                  _Bool
+  L20    W20    struct:std::vector<class std::vector<class BotSpeakable *> *> m_voiceBank                    class std::vector<class std::vector<class BotSpeakable *> *>
+  L32    W32    struct:std::vector<int> m_count                        class std::vector<int>
+  L44    W44    struct:std::vector<int> m_index                        class std::vector<int>
   L56    W56    int        m_numVoiceBanks                int
   L60    W60    int        m_placeCriteria                PlaceCriteria
   L64    W64    int        m_countCriteria                CountCriteria
 
 class BotPhraseManager  (size L 532, W 532)
-  L0     W0     int        m_list                         class std::list<class BotPhrase *>
-  L8     W8     int        m_placeList                    class std::list<class BotPhrase *>
+  L0     W0     struct:std::list<class BotPhrase *> m_list                         class std::list<class BotPhrase *>
+  L8     W8     struct:std::list<class BotPhrase *> m_placeList                    class std::list<class BotPhrase *>
   L16    W16    int        m_placeStatementHistory        PlaceTimeInfo[64]  [64]
   L528   W528   int        m_placeCount                   int
 
@@ -26582,12 +26582,12 @@ class BotProfile  (size L 120, W 120)
   L100   W100   float      m_reactionTime                 float
   L104   W104   float      m_attackDelay                  float
   L108   W108   int        m_teams                        enum BotProfileTeamType
-  L112   W112   int        m_prefersSilencer              _Bool
+  L112   W112   bool       m_prefersSilencer              _Bool
   L116   W116   int        m_voiceBank                    int
 
 class BotProfileManager  (size L 1224, W 1224)
-  L0     W0     int        m_profileList                  class std::list<class BotProfile *>
-  L8     W8     int        m_voiceBanks                   class std::vector<char *>
+  L0     W0     struct:std::list<class BotProfile *> m_profileList                  class std::list<class BotProfile *>
+  L8     W8     struct:std::vector<char *> m_voiceBanks                   class std::vector<char *>
   L20    W20    ptr        m_skins                        char *[100]  [100]
   L420   W420   ptr        m_skinModelnames               char *[100]  [100]
   L820   W820   ptr        m_skinFilenames                char *[100]  [100]
@@ -26611,24 +26611,24 @@ class BotStatement  (size L 112, W 112)
   L32    W32    float      m_startTime                    float
   L36    W36    float      m_expireTime                   float
   L40    W40    float      m_speakTimestamp               float
-  L44    W44    int        m_isSpeaking                   _Bool
+  L44    W44    bool       m_isSpeaking                   _Bool
   L48    W48    float      m_nextTime                     float
-  L52    W52    int        m_statement                    struct (unnamed struct at /tmp/rg814/regamedll/dlls/bot/cs_bot_chatter.h:437:2)[4]  [4]
+  L52    W52    struct:(unnamed struct at /tmp/rg814/regamedll/dlls/bot/cs_bot_chatter.h:437:2) m_statement                    struct (unnamed struct at /tmp/rg814/regamedll/dlls/bot/cs_bot_chatter.h:437:2)[4]  [4]
   L84    W84    int        m_condition                    ConditionType[4]  [4]
   L100   W100   int        m_conditionCount               int
   L104   W104   int        m_index                        int
   L108   W108   int        m_count                        int
 
 class BuyState : BotState  (size L 28, W 28)
-  L4     W4     int        m_isInitialDelay               _Bool
+  L4     W4     bool       m_isInitialDelay               _Bool
   L8     W8     int        m_prefRetries                  int
   L12    W12    int        m_prefIndex                    int
   L16    W16    int        m_retries                      int
-  L20    W20    int        m_doneBuying                   _Bool
-  L21    W21    int        m_buyDefuseKit                 _Bool
-  L22    W22    int        m_buyGrenade                   _Bool
-  L23    W23    int        m_buyShield                    _Bool
-  L24    W24    int        m_buyPistol                    _Bool
+  L20    W20    bool       m_doneBuying                   _Bool
+  L21    W21    bool       m_buyDefuseKit                 _Bool
+  L22    W22    bool       m_buyGrenade                   _Bool
+  L23    W23    bool       m_buyShield                    _Bool
+  L24    W24    bool       m_buyPistol                    _Bool
 
 class CAK47 : CBasePlayerWeapon  (size L 348, W 332)
   L336   W320   int        m_iShell                       int
@@ -26657,7 +26657,7 @@ class CArmoury : CBaseEntity  (size L 168, W 152)
   L152   W136   int        m_iItem                        ArmouryItemPack
   L156   W140   int        m_iCount                       int
   L160   W144   int        m_iInitialCount                int
-  L164   W148   int        m_bAlreadyCounted              _Bool
+  L164   W148   bool       m_bAlreadyCounted              _Bool
 
 class CAutoTrigger : CBaseDelay  (size L 168, W 152)
   L160   W144   int        m_globalstate                  int
@@ -26700,10 +26700,10 @@ class CBaseEntity  (size L 152, W 136)
   L4     W4     ptr        pev                            entvars_t *
   L8     W8     entity     m_pGoalEnt                     CBaseEntity *
   L12    W12    entity     m_pLink                        CBaseEntity *
-  L16    W16    int        m_pfnThink                     void (class CBaseEntity::*)(void)
-  L24    W20    int        m_pfnTouch                     void (class CBaseEntity::*)(CBaseEntity *)
-  L32    W24    int        m_pfnUse                       void (class CBaseEntity::*)(CBaseEntity *, CBaseEntity *, USE_TYPE, float)
-  L40    W28    int        m_pfnBlocked                   void (class CBaseEntity::*)(CBaseEntity *)
+  L16    W16    struct:void (class CBaseEntity::*)(void) m_pfnThink                     void (class CBaseEntity::*)(void)
+  L24    W20    struct:void (class CBaseEntity::*)(CBaseEntity *) m_pfnTouch                     void (class CBaseEntity::*)(CBaseEntity *)
+  L32    W24    struct:void (class CBaseEntity::*)(CBaseEntity *, CBaseEntity *, USE_TYPE, float) m_pfnUse                       void (class CBaseEntity::*)(CBaseEntity *, CBaseEntity *, USE_TYPE, float)
+  L40    W28    struct:void (class CBaseEntity::*)(CBaseEntity *) m_pfnBlocked                   void (class CBaseEntity::*)(CBaseEntity *)
   L48    W32    ptr        m_pEntity                      CCSEntity *
   L52    W36    float      currentammo                    float
   L56    W40    int        maxammo_buckshot               int
@@ -26729,14 +26729,14 @@ class CBaseEntity  (size L 152, W 136)
   L136   W120   float      m_flStartThrow                 float
   L140   W124   float      m_flReleaseThrow               float
   L144   W128   int        m_iSwing                       int
-  L148   W132   int        has_disconnected               _Bool
+  L148   W132   bool       has_disconnected               _Bool
 
 class CBaseGrenCatch : CBaseEntity  (size L 168, W 152)
   L152   W136   int        m_NeedGrenadeType              GrenCatchType
   L156   W140   string_t   sTriggerOnGrenade              class QString
   L160   W144   string_t   sDisableOnGrenade              class QString
-  L164   W148   int        m_fSmokeTouching               _Bool
-  L165   W149   int        m_fFlashTouched                _Bool
+  L164   W148   bool       m_fSmokeTouching               _Bool
+  L165   W149   bool       m_fFlashTouched                _Bool
 
 class CBaseMonster : CBaseToggle  (size L 404, W 384)
   L312   W292   int        m_Activity                     Activity
@@ -26768,71 +26768,71 @@ class CBasePlayer : CBaseMonster  (size L 2512, W 2492)
   L420   W400   float      m_flNextObserverInput          float
   L424   W404   int        m_iObserverWeapon              int
   L428   W408   int        m_iObserverC4State             int
-  L432   W412   int        m_bObserverHasDefuser          _Bool
+  L432   W412   bool       m_bObserverHasDefuser          _Bool
   L436   W416   int        m_iObserverLastMode            int
   L440   W420   float      m_flFlinchTime                 float
   L444   W424   float      m_flAnimTime                   float
-  L448   W428   int        m_bHighDamage                  _Bool
+  L448   W428   bool       m_bHighDamage                  _Bool
   L452   W432   float      m_flVelocityModifier           float
   L456   W436   int        m_iLastZoom                    int
-  L460   W440   int        m_bResumeZoom                  _Bool
+  L460   W440   bool       m_bResumeZoom                  _Bool
   L464   W444   float      m_flEjectBrass                 float
   L468   W448   int        m_iKevlar                      ArmorType
-  L472   W452   int        m_bNotKilled                   _Bool
+  L472   W452   bool       m_bNotKilled                   _Bool
   L476   W456   int        m_iTeam                        TeamName
   L480   W460   int        m_iAccount                     int
-  L484   W464   int        m_bHasPrimary                  _Bool
+  L484   W464   bool       m_bHasPrimary                  _Bool
   L488   W468   float      m_flDeathThrowTime             float
   L492   W472   int        m_iThrowDirection              int
   L496   W476   float      m_flLastTalk                   float
-  L500   W480   int        m_bJustConnected               _Bool
-  L501   W481   int        m_bContextHelp                 _Bool
+  L500   W480   bool       m_bJustConnected               _Bool
+  L501   W481   bool       m_bContextHelp                 _Bool
   L504   W484   int        m_iJoiningState                JoinState
   L508   W488   entity     m_pIntroCamera                 CBaseEntity *
   L512   W492   float      m_fIntroCamTime                float
   L516   W496   float      m_fLastMovement                float
-  L520   W500   int        m_bMissionBriefing             _Bool
-  L521   W501   int        m_bTeamChanged                 _Bool
+  L520   W500   bool       m_bMissionBriefing             _Bool
+  L521   W501   bool       m_bTeamChanged                 _Bool
   L524   W504   int        m_iModelName                   ModelName
   L528   W508   int        m_iTeamKills                   int
   L532   W512   int        m_iIgnoreGlobalChat            IgnoreChatMsg
-  L536   W516   int        m_bHasNightVision              _Bool
-  L537   W517   int        m_bNightVisionOn               _Bool
+  L536   W516   bool       m_bHasNightVision              _Bool
+  L537   W517   bool       m_bNightVisionOn               _Bool
   L540   W520   vec        m_vRecentPath                  Vector[20]  [20]
   L780   W760   float      m_flIdleCheckTime              float
   L784   W764   float      m_flRadioTime                  float
   L788   W768   int        m_iRadioMessages               int
-  L792   W772   int        m_bIgnoreRadio                 _Bool
-  L793   W773   int        m_bHasC4                       _Bool
-  L794   W774   int        m_bHasDefuser                  _Bool
-  L795   W775   int        m_bKilledByBomb                _Bool
+  L792   W772   bool       m_bIgnoreRadio                 _Bool
+  L793   W773   bool       m_bHasC4                       _Bool
+  L794   W774   bool       m_bHasDefuser                  _Bool
+  L795   W775   bool       m_bKilledByBomb                _Bool
   L796   W776   vec        m_vBlastVector                 class Vector
-  L808   W788   int        m_bKilledByGrenade             _Bool
+  L808   W788   bool       m_bKilledByGrenade             _Bool
   L812   W792   struct:CHintMessageQueue m_hintMessageQueue             class CHintMessageQueue
   L836   W816   int        m_flDisplayHistory             int
   L840   W820   int        m_iMenu                        _Menu
   L844   W824   int        m_iChaseTarget                 int
   L848   W828   entity     m_pChaseTarget                 CBaseEntity *
   L852   W832   float      m_fCamSwitch                   float
-  L856   W836   int        m_bEscaped                     _Bool
-  L857   W837   int        m_bIsVIP                       _Bool
+  L856   W836   bool       m_bEscaped                     _Bool
+  L857   W837   bool       m_bIsVIP                       _Bool
   L860   W840   float      m_tmNextRadarUpdate            float
   L864   W844   vec        m_vLastOrigin                  class Vector
   L876   W856   int        m_iCurrentKickVote             int
   L880   W860   float      m_flNextVoteTime               float
-  L884   W864   int        m_bJustKilledTeammate          _Bool
+  L884   W864   bool       m_bJustKilledTeammate          _Bool
   L888   W868   int        m_iHostagesKilled              int
   L892   W872   int        m_iMapVote                     int
-  L896   W876   int        m_bCanShoot                    _Bool
+  L896   W876   bool       m_bCanShoot                    _Bool
   L900   W880   float      m_flLastFired                  float
   L904   W884   float      m_flLastAttackedTeammate       float
-  L908   W888   int        m_bHeadshotKilled              _Bool
-  L909   W889   int        m_bPunishedForTK               _Bool
-  L910   W890   int        m_bReceivesNoMoneyNextRound    _Bool
+  L908   W888   bool       m_bHeadshotKilled              _Bool
+  L909   W889   bool       m_bPunishedForTK               _Bool
+  L910   W890   bool       m_bReceivesNoMoneyNextRound    _Bool
   L912   W892   int        m_iTimeCheckAllowed            int
-  L916   W896   int        m_bHasChangedName              _Bool
+  L916   W896   bool       m_bHasChangedName              _Bool
   L917   W897   chars      m_szNewName                    char[32]  [32]
-  L949   W929   int        m_bIsDefusing                  _Bool
+  L949   W929   bool       m_bIsDefusing                  _Bool
   L952   W932   float      m_tmHandleSignals              float
   L956   W936   struct:CUnifiedSignals m_signals                      class CUnifiedSignals
   L964   W944   edict      m_pentCurBombTarget            edict_t *
@@ -26922,11 +26922,11 @@ class CBasePlayer : CBaseMonster  (size L 2512, W 2492)
   L2048  W2028  float      m_flYaw                        float
   L2052  W2032  float      m_flGaitMovement               float
   L2056  W2036  int        m_iAutoWepSwitch               int
-  L2060  W2040  int        m_bVGUIMenus                   _Bool
-  L2061  W2041  int        m_bShowHints                   _Bool
-  L2062  W2042  int        m_bShieldDrawn                 _Bool
-  L2063  W2043  int        m_bOwnsShield                  _Bool
-  L2064  W2044  int        m_bWasFollowing                _Bool
+  L2060  W2040  bool       m_bVGUIMenus                   _Bool
+  L2061  W2041  bool       m_bShowHints                   _Bool
+  L2062  W2042  bool       m_bShieldDrawn                 _Bool
+  L2063  W2043  bool       m_bOwnsShield                  _Bool
+  L2064  W2044  bool       m_bWasFollowing                _Bool
   L2068  W2048  float      m_flNextFollowTime             float
   L2072  W2052  float      m_flYawModifier                float
   L2076  W2056  float      m_blindUntilTime               float
@@ -26938,13 +26938,13 @@ class CBasePlayer : CBaseMonster  (size L 2512, W 2492)
   L2100  W2080  chars      m_autoBuyString                char[256]  [256]
   L2356  W2336  string     m_rebuyString                  char *
   L2360  W2340  struct:RebuyStruct m_rebuyStruct                  struct RebuyStruct
-  L2400  W2380  int        m_bIsInRebuy                   _Bool
+  L2400  W2380  bool       m_bIsInRebuy                   _Bool
   L2404  W2384  float      m_flLastUpdateTime             float
   L2408  W2388  chars      m_lastLocation                 char[32]  [32]
   L2440  W2420  float      m_progressStart                float
   L2444  W2424  float      m_progressEnd                  float
-  L2448  W2428  int        m_bObserverAutoDirector        _Bool
-  L2449  W2429  int        m_canSwitchObserverModes       _Bool
+  L2448  W2428  bool       m_bObserverAutoDirector        _Bool
+  L2449  W2429  bool       m_canSwitchObserverModes       _Bool
   L2452  W2432  float      m_heartBeatTime                float
   L2456  W2436  float      m_intenseTimestamp             float
   L2460  W2440  float      m_silentTimestamp              float
@@ -26975,9 +26975,9 @@ class CBasePlayerWeapon : CBasePlayerItem  (size L 336, W 320)
   L240   W224   int        m_iDefaultAmmo                 int
   L244   W228   int        m_iShellId                     int
   L248   W232   float      m_fMaxSpeed                    float
-  L252   W236   int        m_bDelayFire                   _Bool
+  L252   W236   bool       m_bDelayFire                   _Bool
   L256   W240   int        m_iDirection                   BOOL
-  L260   W244   int        m_bSecondarySilencerOn         _Bool
+  L260   W244   bool       m_bSecondarySilencerOn         _Bool
   L264   W248   float      m_flAccuracy                   float
   L268   W252   float      m_flLastFire                   float
   L272   W256   int        m_iShotsFired                  int
@@ -27011,7 +27011,7 @@ class CBaseToggle : CBaseAnimating  (size L 312, W 292)
   L256   W240   int        m_cTriggersLeft                int
   L260   W244   float      m_flHeight                     float
   L264   W248   ehandle    m_hActivator                   class EntityHandle<>
-  L272   W256   int        m_pfnCallWhenMoveDone          void (class CBaseToggle::*)(void)
+  L272   W256   struct:void (class CBaseToggle::*)(void) m_pfnCallWhenMoveDone          void (class CBaseToggle::*)(void)
   L280   W260   vec        m_vecFinalDest                 class Vector
   L292   W272   vec        m_vecFinalAngle                class Vector
   L304   W284   int        m_bitsDamageInflict            int
@@ -27035,10 +27035,10 @@ class CBaseTutorStateSystem  (size L 8, W 8)
 class CBombGlow : CSprite  (size L 172, W 156)
   L160   W144   float      m_lastTime                     float
   L164   W148   float      m_tmBeepPeriod                 float
-  L168   W152   int        m_bSetModel                    _Bool
+  L168   W152   bool       m_bSetModel                    _Bool
 
 class CBombTarget : CBaseTrigger  (size L 320, W 300)
-  L316   W296   int        m_bStrictTouch                 _Bool
+  L316   W296   bool       m_bStrictTouch                 _Bool
 
 class CBot : CBasePlayer  (size L 2576, W 2556)
   L2512  W2492  ptr        m_profile                      const BotProfile *
@@ -27046,8 +27046,8 @@ class CBot : CBasePlayer  (size L 2576, W 2556)
   L2520  W2500  float      m_flNextBotThink               float
   L2524  W2504  float      m_flNextFullBotThink           float
   L2528  W2508  float      m_flPreviousCommandTime        float
-  L2532  W2512  int        m_isRunning                    _Bool
-  L2533  W2513  int        m_isCrouching                  _Bool
+  L2532  W2512  bool       m_isRunning                    _Bool
+  L2533  W2513  bool       m_isCrouching                  _Bool
   L2536  W2516  float      m_forwardSpeed                 float
   L2540  W2520  float      m_strafeSpeed                  float
   L2544  W2524  float      m_verticalSpeed                float
@@ -27057,7 +27057,7 @@ class CBot : CBasePlayer  (size L 2576, W 2556)
   L2572  W2552  int        m_postureStackIndex            int
 
 class CBotManager  (size L 12, W 12)
-  L4     W4     int        m_activeGrenadeList            class std::list<class ActiveGrenade *>
+  L4     W4     struct:std::list<class ActiveGrenade *> m_activeGrenadeList            class std::list<class ActiveGrenade *>
 
 class CBreakable : CBaseDelay  (size L 188, W 172)
   L160   W144   int        m_Material                     Materials
@@ -27075,10 +27075,10 @@ class CBubbling : CBaseEntity  (size L 168, W 152)
   L164   W148   int        m_state                        int
 
 class CC4 : CBasePlayerWeapon  (size L 348, W 332)
-  L336   W320   int        m_bStartedArming               _Bool
-  L337   W321   int        m_bBombPlacedAnimation         _Bool
+  L336   W320   bool       m_bStartedArming               _Bool
+  L337   W321   bool       m_bBombPlacedAnimation         _Bool
   L340   W324   float      m_fArmedTime                   float
-  L344   W328   int        m_bHasShield                   _Bool
+  L344   W328   bool       m_bHasShield                   _Bool
 
 class CCSAnimating : CCSDelay  (size L 18440, W 18440)
   L17416 W17416 int        CCSAnimating_Reserve           int[256]  [256]
@@ -27086,17 +27086,17 @@ class CCSAnimating : CCSDelay  (size L 18440, W 18440)
 class CCSBot : CBot  (size L 11456, W 11436)
   L2576  W2556  chars      m_name                         char[64]  [64]
   L2640  W2620  float      m_combatRange                  float
-  L2644  W2624  int        m_isRogue                      _Bool
+  L2644  W2624  bool       m_isRogue                      _Bool
   L2648  W2628  struct:CountdownTimer m_rogueTimer                   class CountdownTimer
   L2656  W2636  int        m_morale                       MoraleType
-  L2660  W2640  int        m_diedLastRound                _Bool
+  L2660  W2640  bool       m_diedLastRound                _Bool
   L2664  W2644  float      m_safeTime                     float
-  L2668  W2648  int        m_wasSafe                      _Bool
+  L2668  W2648  bool       m_wasSafe                      _Bool
   L2672  W2652  int        m_blindMoveDir                 NavRelativeDirType
-  L2676  W2656  int        m_blindFire                    _Bool
+  L2676  W2656  bool       m_blindFire                    _Bool
   L2680  W2660  float      m_surpriseDelay                float
   L2684  W2664  float      m_surpriseTimestamp            float
-  L2688  W2668  int        m_isFollowing                  _Bool
+  L2688  W2668  bool       m_isFollowing                  _Bool
   L2692  W2672  ehandle    m_leader                       class EntityHandle<class CBasePlayer>
   L2700  W2680  float      m_followTimestamp              float
   L2704  W2684  float      m_allowAutoFollowTime          float
@@ -27116,7 +27116,7 @@ class CCSBot : CBot  (size L 11456, W 11436)
   L3012  W2992  struct:UseEntityState m_useEntityState               class UseEntityState
   L3024  W3004  ptr        m_state                        BotState *
   L3028  W3008  float      m_stateTimestamp               float
-  L3032  W3012  int        m_isAttacking                  _Bool
+  L3032  W3012  bool       m_isAttacking                  _Bool
   L3036  W3016  int        m_task                         TaskType
   L3040  W3020  ehandle    m_taskEntity                   class EntityHandle<>
   L3048  W3028  vec        m_goalPosition                 class Vector
@@ -27125,8 +27125,8 @@ class CCSBot : CBot  (size L 11456, W 11436)
   L3072  W3052  ptr        m_lastKnownArea                CNavArea *
   L3076  W3056  ehandle    m_avoid                        class EntityHandle<class CBasePlayer>
   L3084  W3064  float      m_avoidTimestamp               float
-  L3088  W3068  int        m_isJumpCrouching              _Bool
-  L3089  W3069  int        m_isJumpCrouched               _Bool
+  L3088  W3068  bool       m_isJumpCrouching              _Bool
+  L3089  W3069  bool       m_isJumpCrouched               _Bool
   L3092  W3072  float      m_jumpCrouchTimestamp          float
   L3096  W3076  int        m_path                         struct ConnectInfo[256]  [256]
   L9240  W9220  int        m_pathLength                   int
@@ -27134,11 +27134,11 @@ class CCSBot : CBot  (size L 11456, W 11436)
   L9248  W9228  float      m_areaEnteredTimestamp         float
   L9252  W9232  struct:CountdownTimer m_repathTimer                  class CountdownTimer
   L9260  W9240  struct:CountdownTimer m_avoidFriendTimer             class CountdownTimer
-  L9268  W9248  int        m_isFriendInTheWay             _Bool
+  L9268  W9248  bool       m_isFriendInTheWay             _Bool
   L9272  W9252  struct:CountdownTimer m_politeTimer                  class CountdownTimer
-  L9280  W9260  int        m_isWaitingBehindFriend        _Bool
+  L9280  W9260  bool       m_isWaitingBehindFriend        _Bool
   L9284  W9264  int        m_pathLadderState              enum LadderNavState
-  L9288  W9268  int        m_pathLadderFaceIn             _Bool
+  L9288  W9268  bool       m_pathLadderFaceIn             _Bool
   L9292  W9272  ptr        m_pathLadder                   const CNavLadder *
   L9296  W9276  int        m_pathLadderDismountDir        NavRelativeDirType
   L9300  W9280  float      m_pathLadderDismountTimestamp  float
@@ -27148,7 +27148,7 @@ class CCSBot : CBot  (size L 11456, W 11436)
   L9320  W9300  struct:CSGameState m_gameState                    class CSGameState
   L9668  W9648  byte       m_hostageEscortCount           byte
   L9672  W9652  float      m_hostageEscortCountTimestamp  float
-  L9676  W9656  int        m_isWaitingForHostage          _Bool
+  L9676  W9656  bool       m_isWaitingForHostage          _Bool
   L9680  W9660  struct:CountdownTimer m_inhibitWaitingForHostageTimer class CountdownTimer
   L9688  W9668  struct:CountdownTimer m_waitForHostageTimer          class CountdownTimer
   L9696  W9676  vec        m_noisePosition                class Vector
@@ -27156,7 +27156,7 @@ class CCSBot : CBot  (size L 11456, W 11436)
   L9712  W9692  ptr        m_noiseArea                    CNavArea *
   L9716  W9696  float      m_noiseCheckTimestamp          float
   L9720  W9700  int        m_noisePriority                PriorityType
-  L9724  W9704  int        m_isNoiseTravelRangeChecked    _Bool
+  L9724  W9704  bool       m_isNoiseTravelRangeChecked    _Bool
   L9728  W9708  float      m_lookAroundStateTimestamp     float
   L9732  W9712  float      m_lookAheadAngle               float
   L9736  W9716  float      m_forwardAngle                 float
@@ -27167,13 +27167,13 @@ class CCSBot : CBot  (size L 11456, W 11436)
   L9764  W9744  float      m_lookAtSpotDuration           float
   L9768  W9748  float      m_lookAtSpotTimestamp          float
   L9772  W9752  float      m_lookAtSpotAngleTolerance     float
-  L9776  W9756  int        m_lookAtSpotClearIfClose       _Bool
+  L9776  W9756  bool       m_lookAtSpotClearIfClose       _Bool
   L9780  W9760  string     m_lookAtDesc                   const char *
   L9784  W9764  float      m_peripheralTimestamp          float
   L9788  W9768  vec        m_approachPoint                Vector[16]  [16]
   L9980  W9960  byte       m_approachPointCount           unsigned char
   L9984  W9964  vec        m_approachPointViewPosition    class Vector
-  L9996  W9976  int        m_isWaitingToTossGrenade       _Bool
+  L9996  W9976  bool       m_isWaitingToTossGrenade       _Bool
   L10000 W9980  struct:CountdownTimer m_tossGrenadeTimer             class CountdownTimer
   L10008 W9988  ptr        m_spotEncounter                SpotEncounter *
   L10012 W9992  float      m_spotCheckTimestamp           float
@@ -27192,14 +27192,14 @@ class CCSBot : CBot  (size L 11456, W 11436)
   L10604 W10584 int        m_disposition                  DispositionType
   L10608 W10588 struct:CountdownTimer m_ignoreEnemiesTimer           class CountdownTimer
   L10616 W10596 ehandle    m_enemy                        class EntityHandle<class CBasePlayer>
-  L10624 W10604 int        m_isEnemyVisible               _Bool
+  L10624 W10604 bool       m_isEnemyVisible               _Bool
   L10625 W10605 byte       m_visibleEnemyParts            unsigned char
   L10628 W10608 vec        m_lastEnemyPosition            class Vector
   L10640 W10620 float      m_lastSawEnemyTimestamp        float
   L10644 W10624 float      m_firstSawEnemyTimestamp       float
   L10648 W10628 float      m_currentEnemyAcquireTimestamp float
   L10652 W10632 float      m_enemyDeathTimestamp          float
-  L10656 W10636 int        m_isLastEnemyDead              _Bool
+  L10656 W10636 bool       m_isLastEnemyDead              _Bool
   L10660 W10640 int        m_nearbyEnemyCount             int
   L10664 W10644 uint       m_enemyPlace                   unsigned int
   L10668 W10648 int        m_watchInfo                    struct WatchInfo[32]  [32]
@@ -27211,17 +27211,17 @@ class CCSBot : CBot  (size L 11456, W 11436)
   L10956 W10936 entity     m_attacker                     CBasePlayer *
   L10960 W10940 float      m_attackedTimestamp            float
   L10964 W10944 int        m_lastVictimID                 int
-  L10968 W10948 int        m_isAimingAtEnemy              _Bool
-  L10969 W10949 int        m_isRapidFiring                _Bool
+  L10968 W10948 bool       m_isAimingAtEnemy              _Bool
+  L10969 W10949 bool       m_isRapidFiring                _Bool
   L10972 W10952 struct:IntervalTimer m_equipTimer                   class IntervalTimer
   L10976 W10956 float      m_fireWeaponTimestamp          float
-  L10980 W10960 int        m_isEnemySniperVisible         _Bool
+  L10980 W10960 bool       m_isEnemySniperVisible         _Bool
   L10984 W10964 struct:CountdownTimer m_sawEnemySniperTimer          class CountdownTimer
   L10992 W10972 int        m_enemyQueue                   struct ReactionState[20]  [20]
   L11232 W11212 byte       m_enemyQueueIndex              byte
   L11233 W11213 byte       m_enemyQueueCount              byte
   L11234 W11214 byte       m_enemyQueueAttendIndex        byte
-  L11235 W11215 int        m_isStuck                      _Bool
+  L11235 W11215 bool       m_isStuck                      _Bool
   L11236 W11216 float      m_stuckTimestamp               float
   L11240 W11220 vec        m_stuckSpot                    class Vector
   L11252 W11232 int        m_wiggleDirection              NavRelativeDirType
@@ -27251,22 +27251,22 @@ class CCSBotManager : CBotManager  (size L 736, W 736)
   L12    W12    int        m_gameScenario                 GameScenarioType
   L16    W16    int        m_zone                         Zone[4]  [4]
   L480   W480   int        m_zoneCount                    int
-  L484   W484   int        m_isBombPlanted                _Bool
+  L484   W484   bool       m_isBombPlanted                _Bool
   L488   W488   float      m_bombPlantTimestamp           float
   L492   W492   float      m_earliestBombPlantTimestamp   float
   L496   W496   entity     m_bombDefuser                  CBasePlayer *
   L500   W500   ehandle    m_looseBomb                    class EntityHandle<>
   L508   W508   ptr        m_looseBombArea                CNavArea *
-  L512   W512   int        m_isRoundOver                  _Bool
+  L512   W512   bool       m_isRoundOver                  _Bool
   L516   W516   float      m_radioMsgTimestamp            float[24][2]  [48]
   L708   W708   float      m_lastSeenEnemyTimestamp       float
   L712   W712   float      m_roundStartTimestamp          float
-  L716   W716   int        m_isDefenseRushing             _Bool
+  L716   W716   bool       m_isDefenseRushing             _Bool
   L720   W720   uint       m_navPlace                     unsigned int
   L724   W724   struct:CountdownTimer m_respawnTimer                 class CountdownTimer
-  L732   W732   int        m_isRespawnStarted             _Bool
-  L733   W733   int        m_canRespawn                   _Bool
-  L734   W734   int        m_bServerActive                _Bool
+  L732   W732   bool       m_isRespawnStarted             _Bool
+  L733   W733   bool       m_canRespawn                   _Bool
+  L734   W734   bool       m_bServerActive                _Bool
 
 class CCSDelay : CCSEntity  (size L 17416, W 17416)
   L16392 W16392 int        CCSDelay_Reserve               int[256]  [256]
@@ -27282,26 +27282,26 @@ class CCSMonster : CCSToggle  (size L 20488, W 20488)
 
 class CCSPlayer : CCSMonster  (size L 21204, W 21208)
   L20488 W20488 chars      m_szModel                      char[32]  [32]
-  L20520 W20520 int        m_bForceShowMenu               _Bool
+  L20520 W20520 bool       m_bForceShowMenu               _Bool
   L20524 W20524 float      m_flRespawnPending             float
   L20528 W20528 float      m_flSpawnProtectionEndTime     float
   L20532 W20532 vec        m_vecOldvAngle                 class Vector
   L20544 W20544 int        m_iWeaponInfiniteAmmo          int
   L20548 W20548 int        m_iWeaponInfiniteIds           int
-  L20552 W20552 int        m_bCanShootOverride            _Bool
-  L20553 W20553 int        m_bGameForcingRespawn          _Bool
-  L20554 W20554 int        m_bAutoBunnyHopping            _Bool
-  L20555 W20555 int        m_bMegaBunnyJumping            _Bool
-  L20556 W20556 int        m_bPlantC4Anywhere             _Bool
-  L20557 W20557 int        m_bSpawnProtectionEffects      _Bool
+  L20552 W20552 bool       m_bCanShootOverride            _Bool
+  L20553 W20553 bool       m_bGameForcingRespawn          _Bool
+  L20554 W20554 bool       m_bAutoBunnyHopping            _Bool
+  L20555 W20555 bool       m_bMegaBunnyJumping            _Bool
+  L20556 W20556 bool       m_bPlantC4Anywhere             _Bool
+  L20557 W20557 bool       m_bSpawnProtectionEffects      _Bool
   L20560 W20560 double     m_flJumpHeight                 double
   L20568 W20568 double     m_flLongJumpHeight             double
   L20576 W20576 double     m_flLongJumpForce              double
   L20584 W20584 double     m_flDuckSpeedMultiplier        double
   L20592 W20592 int        m_iUserID                      int
-  L20596 W20596 int        m_DamageList                   class CUtlArray<struct CCSPlayer::CDamageRecord_t, 32>
+  L20596 W20596 struct:CUtlArray<struct CCSPlayer::CDamageRecord_t, 32> m_DamageList                   class CUtlArray<struct CCSPlayer::CDamageRecord_t, 32>
   L20980 W20980 int        m_iNumKilledByUnanswered       int[32]  [32]
-  L21108 W21108 int        m_bPlayerDominated             _Bool[32]  [32]
+  L21108 W21108 bool       m_bPlayerDominated             _Bool[32]  [32]
   L21140 W21140 int        m_iGibDamageThreshold          int
   L21144 W21144 struct:usercmd_s m_LastCmd                      struct usercmd_s
   L21196 W21196 struct:PlayerMovementVersion m_MovementVersion              struct PlayerMovementVersion
@@ -27318,7 +27318,7 @@ class CCSToggle : CCSAnimating  (size L 19464, W 19464)
 
 class CCSTutor : CBaseTutor  (size L 356, W 356)
   L20    W20    float      m_nextViewableCheckTime        float
-  L24    W24    int        m_messageMap                   class std::map<class std::basic_string<char>, struct TutorMessage *>
+  L24    W24    struct:std::map<class std::basic_string<char>, struct TutorMessage *> m_messageMap                   class std::map<class std::basic_string<char>, struct TutorMessage *>
   L48    W48    int        m_currentlyShownMessageID      TutorMessageID
   L52    W52    float      m_currentlyShownMessageCloseTime float
   L56    W56    float      m_currentlyShownMessageStartTime float
@@ -27327,39 +27327,39 @@ class CCSTutor : CBaseTutor  (size L 356, W 356)
   L68    W68    ptr        m_lastScenarioEvent            TutorMessageEvent *
   L72    W72    int        m_lastHintShown                TutorMessageID
   L76    W76    int        m_lastInGameHintShown          TutorMessageID
-  L80    W80    int        m_clientCorpseList             class std::vector<struct ClientCorpseStruct *>
+  L80    W80    struct:std::vector<struct ClientCorpseStruct *> m_clientCorpseList             class std::vector<struct ClientCorpseStruct *>
   L92    W92    int        m_messageTypeMask              int
-  L96    W96    int        m_haveSpawned                  _Bool
+  L96    W96    bool       m_haveSpawned                  _Bool
   L100   W100   int        m_playerDeathInfo              PlayerDeathStruct[32]  [32]
 
 class CCStrikeGameMgrHelper : IVoiceGameMgrHelper  (size L 132, W 132)
-  L4     W4     int        m_iCanHearMasks                CBitVec<32>[32]  [32]
+  L4     W4     struct:CBitVec<32> m_iCanHearMasks                CBitVec<32>[32]  [32]
 
 class CCareerTask  (size L 44, W 44)
-  L4     W4     int        m_isComplete                   _Bool
+  L4     W4     bool       m_isComplete                   _Bool
   L8     W8     string     m_name                         const char *
   L12    W12    int        m_id                           int
   L16    W16    int        m_event                        GameEventType
   L20    W20    int        m_eventsNeeded                 int
   L24    W24    int        m_eventsSeen                   int
-  L28    W28    int        m_mustLive                     _Bool
-  L29    W29    int        m_crossRounds                  _Bool
-  L30    W30    int        m_diedThisRound                _Bool
+  L28    W28    bool       m_mustLive                     _Bool
+  L29    W29    bool       m_crossRounds                  _Bool
+  L30    W30    bool       m_diedThisRound                _Bool
   L32    W32    int        m_weaponId                     int
   L36    W36    int        m_weaponClassId                int
-  L40    W40    int        m_rescuer                      _Bool
-  L41    W41    int        m_defuser                      _Bool
-  L42    W42    int        m_vip                          _Bool
+  L40    W40    bool       m_rescuer                      _Bool
+  L41    W41    bool       m_defuser                      _Bool
+  L42    W42    bool       m_vip                          _Bool
 
 class CCareerTaskManager  (size L 36, W 36)
-  L0     W0     int        m_tasks                        class std::list<class CCareerTask *>
+  L0     W0     struct:std::list<class CCareerTask *> m_tasks                        class std::list<class CCareerTask *>
   L8     W8     int        m_nextId                       int
   L12    W12    float      m_roundStartTime               float
   L16    W16    int        m_taskTime                     int
   L20    W20    int        m_finishedTaskTime             int
   L24    W24    int        m_finishedTaskRound            int
   L28    W28    int        m_roundEndMessage              GameEventType
-  L32    W32    int        m_shouldLatchRoundEndMessage   _Bool
+  L32    W32    bool       m_shouldLatchRoundEndMessage   _Bool
 
 class CChangeLevel : CBaseTrigger  (size L 392, W 372)
   L316   W296   chars      m_szMapName                    char[32]  [32]
@@ -27569,7 +27569,7 @@ class CG3SG1 : CBasePlayerWeapon  (size L 344, W 328)
 
 class CGLOCK18 : CBasePlayerWeapon  (size L 344, W 328)
   L336   W320   int        m_iShell                       int
-  L340   W324   int        m_bBurstFire                   _Bool
+  L340   W324   bool       m_bBurstFire                   _Bool
 
 class CGalil : CBasePlayerWeapon  (size L 348, W 332)
   L336   W320   int        m_iShell                       int
@@ -27590,7 +27590,7 @@ class CGameRules  (size L 20, W 20)
   L4     W4     int        m_bFreezePeriod                BOOL
   L8     W8     int        m_bBombDropped                 BOOL
   L12    W12    string     m_GameDesc                     char *
-  L16    W16    int        m_bGameOver                    _Bool
+  L16    W16    bool       m_bGameOver                    _Bool
 
 class CGameTeamMaster : CRulePointEntity  (size L 164, W 148)
   L156   W140   int        m_teamIndex                    int
@@ -27623,8 +27623,8 @@ class CGlow : CPointEntity  (size L 160, W 144)
   L156   W140   float      m_maxFrame                     float
 
 class CGrenade : CBaseMonster  (size L 500, W 480)
-  L404   W384   int        m_bStartDefuse                 _Bool
-  L405   W385   int        m_bIsC4                        _Bool
+  L404   W384   bool       m_bStartDefuse                 _Bool
+  L405   W385   bool       m_bIsC4                        _Bool
   L408   W388   ehandle    m_pBombDefuser                 class EntityHandle<class CBasePlayer>
   L416   W396   float      m_flDefuseCountDown            float
   L420   W400   float      m_flC4Blow                     float
@@ -27635,15 +27635,15 @@ class CGrenade : CBaseMonster  (size L 500, W 480)
   L440   W420   float      m_fAttenu                      float
   L444   W424   float      m_flNextBlink                  float
   L448   W428   float      m_fNextDefuse                  float
-  L452   W432   int        m_bJustBlew                    _Bool
+  L452   W432   bool       m_bJustBlew                    _Bool
   L456   W436   int        m_iTeam                        int
   L460   W440   int        m_iCurWave                     int
   L464   W444   edict      m_pentCurBombTarget            edict_t *
   L468   W448   int        m_SGSmoke                      int
   L472   W452   int        m_angle                        int
   L476   W456   u16        m_usEvent                      unsigned short
-  L478   W458   int        m_bLightSmoke                  _Bool
-  L479   W459   int        m_bDetonated                   _Bool
+  L478   W458   bool       m_bLightSmoke                  _Bool
+  L479   W459   bool       m_bDetonated                   _Bool
   L480   W460   vec        m_vSmokeDetonate               class Vector
   L492   W472   int        m_iBounceCount                 int
   L496   W476   int        m_fRegisteredSound             BOOL
@@ -27676,13 +27676,13 @@ class CHalfLifeMultiplay : CGameRules  (size L 732, W 744)
   L116   W124   int        m_iRoundWinStatus              int
   L120   W128   short      m_iNumCTWins                   short
   L122   W130   short      m_iNumTerroristWins            short
-  L124   W132   int        m_bTargetBombed                _Bool
-  L125   W133   int        m_bBombDefused                 _Bool
-  L126   W134   int        m_bMapHasBombTarget            _Bool
-  L127   W135   int        m_bMapHasBombZone              _Bool
-  L128   W136   int        m_bMapHasBuyZone               _Bool
-  L129   W137   int        m_bMapHasRescueZone            _Bool
-  L130   W138   int        m_bMapHasEscapeZone            _Bool
+  L124   W132   bool       m_bTargetBombed                _Bool
+  L125   W133   bool       m_bBombDefused                 _Bool
+  L126   W134   bool       m_bMapHasBombTarget            _Bool
+  L127   W135   bool       m_bMapHasBombZone              _Bool
+  L128   W136   bool       m_bMapHasBuyZone               _Bool
+  L129   W137   bool       m_bMapHasRescueZone            _Bool
+  L130   W138   bool       m_bMapHasEscapeZone            _Bool
   L132   W140   int        m_bMapHasVIPSafetyZone         BOOL
   L136   W144   int        m_bMapHasCameras               int
   L140   W148   int        m_iC4Timer                     int
@@ -27692,14 +27692,14 @@ class CHalfLifeMultiplay : CGameRules  (size L 732, W 744)
   L156   W164   int        m_iNumConsecutiveTerroristLoses int
   L160   W168   float      m_fMaxIdlePeriod               float
   L164   W172   int        m_iLimitTeams                  int
-  L168   W176   int        m_bLevelInitialized            _Bool
-  L169   W177   int        m_bRoundTerminating            _Bool
-  L170   W178   int        m_bCompleteReset               _Bool
+  L168   W176   bool       m_bLevelInitialized            _Bool
+  L169   W177   bool       m_bRoundTerminating            _Bool
+  L170   W178   bool       m_bCompleteReset               _Bool
   L172   W180   float      m_flRequiredEscapeRatio        float
   L176   W184   int        m_iNumEscapers                 int
   L180   W188   int        m_iHaveEscaped                 int
-  L184   W192   int        m_bCTCantBuy                   _Bool
-  L185   W193   int        m_bTCantBuy                    _Bool
+  L184   W192   bool       m_bCTCantBuy                   _Bool
+  L185   W193   bool       m_bTCantBuy                    _Bool
   L188   W196   float      m_flBombRadius                 float
   L192   W200   int        m_iConsecutiveVIP              int
   L196   W204   int        m_iTotalGunCount               int
@@ -27723,36 +27723,36 @@ class CHalfLifeMultiplay : CGameRules  (size L 732, W 744)
   L680   W688   float      m_flIntermissionStartTime      float
   L684   W692   int        m_iEndIntermissionButtonHit    BOOL
   L688   W696   float      m_tmNextPeriodicThink          float
-  L692   W700   int        m_bGameStarted                 _Bool
-  L693   W701   int        m_bInCareerGame                _Bool
+  L692   W700   bool       m_bGameStarted                 _Bool
+  L693   W701   bool       m_bInCareerGame                _Bool
   L696   W704   float      m_fCareerRoundMenuTime         float
   L700   W708   int        m_iCareerMatchWins             int
   L704   W712   int        m_iRoundWinDifference          int
   L708   W716   float      m_fCareerMatchMenuTime         float
-  L712   W720   int        m_bSkipSpawn                   _Bool
-  L713   W721   int        m_bSkipShowMenu                _Bool
-  L714   W722   int        m_bNeededPlayers               _Bool
+  L712   W720   bool       m_bSkipSpawn                   _Bool
+  L713   W721   bool       m_bSkipShowMenu                _Bool
+  L714   W722   bool       m_bNeededPlayers               _Bool
   L716   W724   float      m_flEscapeRatio                float
   L720   W728   float      m_flTimeLimit                  float
   L724   W732   float      m_flGameStartTime              float
-  L728   W736   int        m_bTeamBalanced                _Bool
+  L728   W736   bool       m_bTeamBalanced                _Bool
 
 class CHalfLifeTraining : CHalfLifeMultiplay  (size L 752, W 768)
   L732   W744   float      FillAccountTime                float
   L736   W748   float      ServerRestartTime              float
   L740   W752   int        fInBuyArea                     BOOL
   L744   W756   int        fVisitedBuyArea                BOOL
-  L748   W760   int        fVGUIMenus                     _Bool
+  L748   W760   bool       fVGUIMenus                     _Bool
 
 class CHintMessage  (size L 32, W 32)
   L0     W0     string     m_hintString                   char *
-  L4     W4     int        m_isHint                       _Bool
-  L8     W8     int        m_args                         class CUtlVector<char *>
+  L4     W4     bool       m_isHint                       _Bool
+  L8     W8     struct:CUtlVector<char *> m_args                         class CUtlVector<char *>
   L28    W28    float      m_duration                     float
 
 class CHintMessageQueue  (size L 24, W 24)
   L0     W0     float      m_tmMessageEnd                 float
-  L4     W4     int        m_messages                     class CUtlVector<class CHintMessage *>
+  L4     W4     struct:CUtlVector<class CHintMessage *> m_messages                     class CUtlVector<class CHintMessage *>
 
 class CHostage : CBaseMonster  (size L 1984, W 1964)
   L404   W384   int        m_bTouched                     BOOL
@@ -27799,12 +27799,12 @@ class CHostageImprov : CImprov  (size L 7308, W 7308)
   L240   W240   struct:HostageRetreatState m_retreatState                 class HostageRetreatState
   L252   W252   struct:HostageFollowState m_followState                  class HostageFollowState
   L328   W328   struct:HostageAnimateState m_animateState                 class HostageAnimateState
-  L460   W460   int        m_didFidget                    _Bool
+  L460   W460   bool       m_didFidget                    _Bool
   L464   W464   float      m_aggression                   float
   L468   W468   struct:IntervalTimer m_lastSawCT                    class IntervalTimer
   L472   W472   struct:IntervalTimer m_lastSawT                     class IntervalTimer
   L476   W476   struct:CountdownTimer m_checkNearbyTerroristTimer    class CountdownTimer
-  L484   W484   int        m_isTerroristNearby            _Bool
+  L484   W484   bool       m_isTerroristNearby            _Bool
   L488   W488   struct:CountdownTimer m_nearbyTerroristTimer         class CountdownTimer
   L496   W496   struct:CountdownTimer m_scaredTimer                  class CountdownTimer
   L504   W504   int        m_scareIntensity               ScareType
@@ -27814,33 +27814,33 @@ class CHostageImprov : CImprov  (size L 7308, W 7308)
   L528   W528   struct:IntervalTimer m_lastInjuryTimer              class IntervalTimer
   L532   W532   struct:IntervalTimer m_lastNoiseTimer               class IntervalTimer
   L536   W536   struct:CountdownTimer m_avoidFriendTimer             class CountdownTimer
-  L544   W544   int        m_isFriendInTheWay             _Bool
+  L544   W544   bool       m_isFriendInTheWay             _Bool
   L548   W548   struct:CountdownTimer m_chatterTimer                 class CountdownTimer
-  L556   W556   int        m_isDelayedChatterPending      _Bool
+  L556   W556   bool       m_isDelayedChatterPending      _Bool
   L560   W560   struct:CountdownTimer m_delayedChatterTimer          class CountdownTimer
   L568   W568   int        m_delayedChatterType           HostageChatterType
-  L572   W572   int        m_delayedChatterMustSpeak      _Bool
+  L572   W572   bool       m_delayedChatterMustSpeak      _Bool
   L576   W576   struct:CountdownTimer m_talkingTimer                 class CountdownTimer
   L584   W584   uint       m_moveFlags                    unsigned int
   L588   W588   struct:Vector2D m_vel                          class Vector2D
   L596   W596   vec        m_actualVel                    class Vector
   L608   W608   vec        m_moveGoal                     class Vector
   L620   W620   vec        m_knownGoodPos                 class Vector
-  L632   W632   int        m_hasKnownGoodPos              _Bool
+  L632   W632   bool       m_hasKnownGoodPos              _Bool
   L636   W636   vec        m_priorKnownGoodPos            class Vector
-  L648   W648   int        m_hasPriorKnownGoodPos         _Bool
+  L648   W648   bool       m_hasPriorKnownGoodPos         _Bool
   L652   W652   struct:CountdownTimer m_priorKnownGoodPosTimer       class CountdownTimer
   L660   W660   struct:IntervalTimer m_collisionTimer               class IntervalTimer
   L664   W664   vec        m_viewGoal                     class Vector
-  L676   W676   int        m_isLookingAt                  _Bool
+  L676   W676   bool       m_isLookingAt                  _Bool
   L680   W680   vec        m_faceGoal                     class Vector
-  L692   W692   int        m_isFacingTo                   _Bool
+  L692   W692   bool       m_isFacingTo                   _Bool
   L696   W696   struct:CNavPath m_path                         class CNavPath
   L6844  W6844  struct:CNavPathFollower m_follower                     class CNavPathFollower
   L6940  W6940  vec        m_lastPosition                 class Vector
   L6952  W6952  int        m_moveType                     MoveType
   L6956  W6956  int        m_moveLimit                    MoveType
-  L6960  W6960  int        m_isCrouching                  _Bool
+  L6960  W6960  bool       m_isCrouching                  _Bool
   L6964  W6964  struct:CountdownTimer m_minCrouchTimer               class CountdownTimer
   L6972  W6972  float      m_moveAngle                    float
   L6976  W6976  int        m_wiggleDirection              NavRelativeDirType
@@ -27848,11 +27848,11 @@ class CHostageImprov : CImprov  (size L 7308, W 7308)
   L6988  W6988  struct:CountdownTimer m_wiggleJumpTimer              class CountdownTimer
   L6996  W6996  struct:CountdownTimer m_inhibitObstacleAvoidance     class CountdownTimer
   L7004  W7004  struct:CountdownTimer m_jumpTimer                    class CountdownTimer
-  L7012  W7012  int        m_hasJumped                    _Bool
-  L7013  W7013  int        m_hasJumpedIntoAir             _Bool
+  L7012  W7012  bool       m_hasJumped                    _Bool
+  L7013  W7013  bool       m_hasJumpedIntoAir             _Bool
   L7016  W7016  vec        m_jumpTarget                   class Vector
   L7028  W7028  struct:CountdownTimer m_clearPathTimer               class CountdownTimer
-  L7036  W7036  int        m_traversingLadder             _Bool
+  L7036  W7036  bool       m_traversingLadder             _Bool
   L7040  W7040  ehandle    m_visiblePlayer                EntityHandle<CBasePlayer>[32]  [32]
   L7296  W7296  int        m_visiblePlayerCount           int
   L7300  W7300  struct:CountdownTimer m_visionTimer                  class CountdownTimer
@@ -27995,8 +27995,8 @@ class CNavArea  (size L 532, W 532)
   L56    W56    float      m_clearedTimestamp             float[2]  [2]
   L64    W64    float      m_danger                       float[2]  [2]
   L72    W72    float      m_dangerTimestamp              float[2]  [2]
-  L80    W80    int        m_hidingSpotList               class std::list<class HidingSpot *>
-  L88    W88    int        m_spotEncounterList            class std::list<struct SpotEncounter>
+  L80    W80    struct:std::list<class HidingSpot *> m_hidingSpotList               class std::list<class HidingSpot *>
+  L88    W88    struct:std::list<struct SpotEncounter> m_spotEncounterList            class std::list<struct SpotEncounter>
   L96    W96    int        m_approach                     ApproachInfo[16]  [16]
   L416   W416   byte       m_approachCount                unsigned char
   L420   W420   uint       m_marker                       unsigned int
@@ -28010,7 +28010,7 @@ class CNavArea  (size L 532, W 532)
   L452   W452   int        m_connect                      NavConnectList[4]  [4]
   L484   W484   int        m_ladder                       NavLadderList[2]  [2]
   L500   W500   ptr        m_node                         CNavNode *[4]  [4]
-  L516   W516   int        m_overlapList                  class std::list<class CNavArea *>
+  L516   W516   struct:std::list<class CNavArea *> m_overlapList                  class std::list<class CNavArea *>
   L524   W524   ptr        m_prevHash                     CNavArea *
   L528   W528   ptr        m_nextHash                     CNavArea *
 
@@ -28046,8 +28046,8 @@ class CNavPathFollower  (size L 96, W 96)
   L8     W8     int        m_segmentIndex                 int
   L12    W12    int        m_behindIndex                  int
   L16    W16    vec        m_goal                         class Vector
-  L28    W28    int        m_isLadderStarted              _Bool
-  L29    W29    int        m_isDebug                      _Bool
+  L28    W28    bool       m_isLadderStarted              _Bool
+  L29    W29    bool       m_isDebug                      _Bool
   L32    W32    struct:CStuckMonitor m_stuckMonitor                 class CStuckMonitor
 
 class CP228 : CBasePlayerWeapon  (size L 344, W 328)
@@ -28083,11 +28083,11 @@ class CPlatTrigger : CBaseEntity  (size L 156, W 140)
   L152   W136   entity     m_pPlatform                    CFuncPlat *
 
 class CPointBaseCommand : CPointEntity  (size L 172, W 156)
-  L152   W136   int        m_vecCommands                  class CUtlVector<struct CPointBaseCommand::command_t<64> >
+  L152   W136   struct:CUtlVector<struct CPointBaseCommand::command_t<64> > m_vecCommands                  class CUtlVector<struct CPointBaseCommand::command_t<64> >
 
 class CPreventDefuseTask : CCareerTask  (size L 48, W 48)
-  L43    W44    int        m_bombPlantedThisRound         _Bool
-  L44    W45    int        m_defuseStartedThisRound       _Bool
+  L43    W44    bool       m_bombPlantedThisRound         _Bool
+  L44    W45    bool       m_defuseStartedThisRound       _Bool
 
 class CPushable : CBreakable  (size L 200, W 184)
   L188   W172   int        m_lastSound                    int
@@ -28095,156 +28095,156 @@ class CPushable : CBreakable  (size L 200, W 184)
   L196   W180   float      m_soundTime                    float
 
 class CReGameHookchains : IReGameHookchains  (size L 38404, W 38404)
-  L4     W4     int        m_CBasePlayer_Spawn            class IHookChainRegistryClassImpl<void, class CBasePlayer>
-  L260   W260   int        m_CBasePlayer_Precache         class IHookChainRegistryClassImpl<void, class CBasePlayer>
-  L516   W516   int        m_CBasePlayer_ObjectCaps       class IHookChainRegistryClassImpl<int, class CBasePlayer>
-  L772   W772   int        m_CBasePlayer_Classify         class IHookChainRegistryClassImpl<int, class CBasePlayer>
-  L1028  W1028  int        m_CBasePlayer_TraceAttack      class IHookChainRegistryClassImpl<void, class CBasePlayer, struct entvars_s *, float, class Vector &, struct TraceResult *, int>
-  L1284  W1284  int        m_CBasePlayer_TakeDamage       class IHookChainRegistryClassImpl<int, class CBasePlayer, struct entvars_s *, struct entvars_s *, float &, int>
-  L1540  W1540  int        m_CBasePlayer_TakeHealth       class IHookChainRegistryClassImpl<int, class CBasePlayer, float, int>
-  L1796  W1796  int        m_CBasePlayer_Killed           class IHookChainRegistryClassImpl<void, class CBasePlayer, struct entvars_s *, int>
-  L2052  W2052  int        m_CBasePlayer_AddPoints        class IHookChainRegistryClassImpl<void, class CBasePlayer, int, int>
-  L2308  W2308  int        m_CBasePlayer_AddPointsToTeam  class IHookChainRegistryClassImpl<void, class CBasePlayer, int, int>
-  L2564  W2564  int        m_CBasePlayer_AddPlayerItem    class IHookChainRegistryClassImpl<int, class CBasePlayer, class CBasePlayerItem *>
-  L2820  W2820  int        m_CBasePlayer_RemovePlayerItem class IHookChainRegistryClassImpl<int, class CBasePlayer, class CBasePlayerItem *>
-  L3076  W3076  int        m_CBasePlayer_GiveAmmo         class IHookChainRegistryClassImpl<int, class CBasePlayer, int, const char *, int>
-  L3332  W3332  int        m_CBasePlayer_ResetMaxSpeed    class IHookChainRegistryClassImpl<void, class CBasePlayer>
-  L3588  W3588  int        m_CBasePlayer_Jump             class IHookChainRegistryClassImpl<void, class CBasePlayer>
-  L3844  W3844  int        m_CBasePlayer_Duck             class IHookChainRegistryClassImpl<void, class CBasePlayer>
-  L4100  W4100  int        m_CBasePlayer_PreThink         class IHookChainRegistryClassImpl<void, class CBasePlayer>
-  L4356  W4356  int        m_CBasePlayer_PostThink        class IHookChainRegistryClassImpl<void, class CBasePlayer>
-  L4612  W4612  int        m_CBasePlayer_UpdateClientData class IHookChainRegistryClassImpl<void, class CBasePlayer>
-  L4868  W4868  int        m_CBasePlayer_ImpulseCommands  class IHookChainRegistryClassImpl<void, class CBasePlayer>
-  L5124  W5124  int        m_CBasePlayer_RoundRespawn     class IHookChainRegistryClassImpl<void, class CBasePlayer>
-  L5380  W5380  int        m_CBasePlayer_Blind            class IHookChainRegistryClassImpl<void, class CBasePlayer, float, float, float, int>
-  L5636  W5636  int        m_CBasePlayer_Observer_IsValidTarget class IHookChainRegistryClassImpl<class CBasePlayer *, class CBasePlayer, int, _Bool>
-  L5892  W5892  int        m_CBasePlayer_SetAnimation     class IHookChainRegistryClassImpl<void, class CBasePlayer, enum PLAYER_ANIM>
-  L6148  W6148  int        m_CBasePlayer_GiveDefaultItems class IHookChainRegistryClassImpl<void, class CBasePlayer>
-  L6404  W6404  int        m_CBasePlayer_GiveNamedItem    class IHookChainRegistryClassImpl<class CBaseEntity *, class CBasePlayer, const char *>
-  L6660  W6660  int        m_CBasePlayer_AddAccount       class IHookChainRegistryClassImpl<void, class CBasePlayer, int, enum RewardType, _Bool>
-  L6916  W6916  int        m_CBasePlayer_GiveShield       class IHookChainRegistryClassImpl<void, class CBasePlayer, _Bool>
-  L7172  W7172  int        m_CBasePlayer_SetClientUserInfoModel class IHookChainRegistryClassImpl<void, class CBasePlayer, char *, char *>
-  L7428  W7428  int        m_CBasePlayer_SetClientUserInfoName class IHookChainRegistryClassImpl<_Bool, class CBasePlayer, char *, char *>
-  L7684  W7684  int        m_CBasePlayer_HasRestrictItem  class IHookChainRegistryClassImpl<_Bool, class CBasePlayer, enum ItemID, enum ItemRestType>
-  L7940  W7940  int        m_CBasePlayer_DropPlayerItem   class IHookChainRegistryClassImpl<class CBaseEntity *, class CBasePlayer, const char *>
-  L8196  W8196  int        m_CBasePlayer_DropShield       class IHookChainRegistryClassImpl<class CBaseEntity *, class CBasePlayer, _Bool>
-  L8452  W8452  int        m_CBasePlayer_OnSpawnEquip     class IHookChainRegistryClassImpl<void, class CBasePlayer, _Bool, _Bool>
-  L8708  W8708  int        m_CBasePlayer_Radio            class IHookChainRegistryClassImpl<void, class CBasePlayer, const char *, const char *, short, _Bool>
-  L8964  W8964  int        m_CBasePlayer_Disappear        class IHookChainRegistryClassImpl<void, class CBasePlayer>
-  L9220  W9220  int        m_CBasePlayer_MakeVIP          class IHookChainRegistryClassImpl<void, class CBasePlayer>
-  L9476  W9476  int        m_CBasePlayer_MakeBomber       class IHookChainRegistryClassImpl<_Bool, class CBasePlayer>
-  L9732  W9732  int        m_CBasePlayer_StartObserver    class IHookChainRegistryClassImpl<void, class CBasePlayer, class Vector &, class Vector &>
-  L9988  W9988  int        m_CBasePlayer_GetIntoGame      class IHookChainRegistryClassImpl<_Bool, class CBasePlayer>
-  L10244 W10244 int        m_CBaseAnimating_ResetSequenceInfo class IHookChainRegistryClassImpl<void, class CBaseAnimating>
-  L10500 W10500 int        m_GetForceCamera               class IHookChainRegistryImpl<int, class CBasePlayer *>
-  L10756 W10756 int        m_PlayerBlind                  class IHookChainRegistryImpl<void, class CBasePlayer *, struct entvars_s *, struct entvars_s *, float, float, int, class Vector &>
-  L11012 W11012 int        m_RadiusFlash_TraceLine        class IHookChainRegistryImpl<void, class CBasePlayer *, struct entvars_s *, struct entvars_s *, class Vector &, class Vector &, struct TraceResult *>
-  L11268 W11268 int        m_RoundEnd                     class IHookChainRegistryClassEmptyImpl<_Bool, class CHalfLifeMultiplay, int, enum ScenarioEventEndRound, float>
-  L11524 W11524 int        m_InstallGameRules             class IHookChainRegistryImpl<class CGameRules *>
-  L11780 W11780 int        m_PM_Init                      class IHookChainRegistryImpl<void, struct playermove_s *>
-  L12036 W12036 int        m_PM_Move                      class IHookChainRegistryImpl<void, struct playermove_s *, int>
-  L12292 W12292 int        m_PM_AirMove                   class IHookChainRegistryImpl<void, int>
-  L12548 W12548 int        m_HandleMenu_ChooseAppearance  class IHookChainRegistryImpl<void, class CBasePlayer *, int>
-  L12804 W12804 int        m_HandleMenu_ChooseTeam        class IHookChainRegistryImpl<int, class CBasePlayer *, int>
-  L13060 W13060 int        m_ShowMenu                     class IHookChainRegistryImpl<void, class CBasePlayer *, int, int, int, char *>
-  L13316 W13316 int        m_ShowVGUIMenu                 class IHookChainRegistryImpl<void, class CBasePlayer *, int, int, char *>
-  L13572 W13572 int        m_BuyGunAmmo                   class IHookChainRegistryImpl<_Bool, class CBasePlayer *, class CBasePlayerItem *, _Bool>
-  L13828 W13828 int        m_BuyWeaponByWeaponID          class IHookChainRegistryImpl<class CBaseEntity *, class CBasePlayer *, enum WeaponIdType>
-  L14084 W14084 int        m_InternalCommand              class IHookChainRegistryImpl<void, struct edict_s *, const char *, const char *>
-  L14340 W14340 int        m_CSGameRules_FShouldSwitchWeapon class IHookChainRegistryClassEmptyImpl<int, class CHalfLifeMultiplay, class CBasePlayer *, class CBasePlayerItem *>
-  L14596 W14596 int        m_CSGameRules_GetNextBestWeapon class IHookChainRegistryClassEmptyImpl<int, class CHalfLifeMultiplay, class CBasePlayer *, class CBasePlayerItem *>
-  L14852 W14852 int        m_CSGameRules_FlPlayerFallDamage class IHookChainRegistryClassEmptyImpl<float, class CHalfLifeMultiplay, class CBasePlayer *>
-  L15108 W15108 int        m_CSGameRules_FPlayerCanTakeDamage class IHookChainRegistryClassEmptyImpl<int, class CHalfLifeMultiplay, class CBasePlayer *, class CBaseEntity *>
-  L15364 W15364 int        m_CSGameRules_PlayerSpawn      class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay, class CBasePlayer *>
-  L15620 W15620 int        m_CSGameRules_FPlayerCanRespawn class IHookChainRegistryClassEmptyImpl<int, class CHalfLifeMultiplay, class CBasePlayer *>
-  L15876 W15876 int        m_CSGameRules_GetPlayerSpawnSpot class IHookChainRegistryClassEmptyImpl<struct edict_s *, class CHalfLifeMultiplay, class CBasePlayer *>
-  L16132 W16132 int        m_CSGameRules_ClientUserInfoChanged class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay, class CBasePlayer *, char *>
-  L16388 W16388 int        m_CSGameRules_PlayerKilled     class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay, class CBasePlayer *, struct entvars_s *, struct entvars_s *>
-  L16644 W16644 int        m_CSGameRules_DeathNotice      class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay, class CBasePlayer *, struct entvars_s *, struct entvars_s *>
-  L16900 W16900 int        m_CSGameRules_CanHavePlayerItem class IHookChainRegistryClassEmptyImpl<int, class CHalfLifeMultiplay, class CBasePlayer *, class CBasePlayerItem *>
-  L17156 W17156 int        m_CSGameRules_DeadPlayerWeapons class IHookChainRegistryClassEmptyImpl<int, class CHalfLifeMultiplay, class CBasePlayer *>
-  L17412 W17412 int        m_CSGameRules_ServerDeactivate class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay>
-  L17668 W17668 int        m_CSGameRules_CheckMapConditions class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay>
-  L17924 W17924 int        m_CSGameRules_CleanUpMap       class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay>
-  L18180 W18180 int        m_CSGameRules_RestartRound     class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay>
-  L18436 W18436 int        m_CSGameRules_CheckWinConditions class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay>
-  L18692 W18692 int        m_CSGameRules_RemoveGuns       class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay>
-  L18948 W18948 int        m_CSGameRules_GiveC4           class IHookChainRegistryClassEmptyImpl<class CBasePlayer *, class CHalfLifeMultiplay>
-  L19204 W19204 int        m_CSGameRules_ChangeLevel      class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay>
-  L19460 W19460 int        m_CSGameRules_GoToIntermission class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay>
-  L19716 W19716 int        m_CSGameRules_BalanceTeams     class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay>
-  L19972 W19972 int        m_CSGameRules_OnRoundFreezeEnd class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay>
-  L20228 W20228 int        m_PM_UpdateStepSound           class IHookChainRegistryImpl<void>
-  L20484 W20484 int        m_CBasePlayer_StartDeathCam    class IHookChainRegistryClassImpl<void, class CBasePlayer>
-  L20740 W20740 int        m_CBasePlayer_SwitchTeam       class IHookChainRegistryClassImpl<void, class CBasePlayer>
-  L20996 W20996 int        m_CBasePlayer_CanSwitchTeam    class IHookChainRegistryClassImpl<_Bool, class CBasePlayer, enum TeamName>
-  L21252 W21252 int        m_CBasePlayer_ThrowGrenade     class IHookChainRegistryClassImpl<class CGrenade *, class CBasePlayer, class CBasePlayerWeapon *, class Vector &, class Vector &, float, unsigned short>
-  L21508 W21508 int        m_CSGameRules_CanPlayerHearPlayer class IHookChainRegistryClassEmptyImpl<_Bool, class CCStrikeGameMgrHelper, class CBasePlayer *, class CBasePlayer *>
-  L21764 W21764 int        m_CWeaponBox_SetModel          class IHookChainRegistryClassImpl<void, class CWeaponBox, const char *>
-  L22020 W22020 int        m_CGrenade_DefuseBombStart     class IHookChainRegistryClassImpl<void, class CGrenade, class CBasePlayer *>
-  L22276 W22276 int        m_CGrenade_DefuseBombEnd       class IHookChainRegistryClassImpl<void, class CGrenade, class CBasePlayer *, _Bool>
-  L22532 W22532 int        m_CGrenade_ExplodeHeGrenade    class IHookChainRegistryClassImpl<void, class CGrenade, struct TraceResult *, int>
-  L22788 W22788 int        m_CGrenade_ExplodeFlashbang    class IHookChainRegistryClassImpl<void, class CGrenade, struct TraceResult *, int>
-  L23044 W23044 int        m_CGrenade_ExplodeSmokeGrenade class IHookChainRegistryClassImpl<void, class CGrenade>
-  L23300 W23300 int        m_CGrenade_ExplodeBomb         class IHookChainRegistryClassImpl<void, class CGrenade, struct TraceResult *, int>
-  L23556 W23556 int        m_ThrowHeGrenade               class IHookChainRegistryImpl<class CGrenade *, struct entvars_s *, class Vector &, class Vector &, float, int, unsigned short>
-  L23812 W23812 int        m_ThrowFlashbang               class IHookChainRegistryImpl<class CGrenade *, struct entvars_s *, class Vector &, class Vector &, float>
-  L24068 W24068 int        m_ThrowSmokeGrenade            class IHookChainRegistryImpl<class CGrenade *, struct entvars_s *, class Vector &, class Vector &, float, unsigned short>
-  L24324 W24324 int        m_PlantBomb                    class IHookChainRegistryImpl<class CGrenade *, struct entvars_s *, class Vector &, class Vector &>
-  L24580 W24580 int        m_CBasePlayer_SetSpawnProtection class IHookChainRegistryClassImpl<void, class CBasePlayer, float>
-  L24836 W24836 int        m_CBasePlayer_RemoveSpawnProtection class IHookChainRegistryClassImpl<void, class CBasePlayer>
-  L25092 W25092 int        m_IsPenetrableEntity           class IHookChainRegistryImpl<_Bool, class Vector &, class Vector &, struct entvars_s *, struct edict_s *>
-  L25348 W25348 int        m_CBasePlayer_HintMessageEx    class IHookChainRegistryClassImpl<_Bool, class CBasePlayer, const char *, float, _Bool, _Bool>
-  L25604 W25604 int        m_CBasePlayer_UseEmpty         class IHookChainRegistryClassImpl<void, class CBasePlayer>
-  L25860 W25860 int        m_CBasePlayerWeapon_CanDeploy  class IHookChainRegistryClassImpl<int, class CBasePlayerWeapon>
-  L26116 W26116 int        m_CBasePlayerWeapon_DefaultDeploy class IHookChainRegistryClassImpl<int, class CBasePlayerWeapon, char *, char *, int, char *, int>
-  L26372 W26372 int        m_CBasePlayerWeapon_DefaultReload class IHookChainRegistryClassImpl<int, class CBasePlayerWeapon, int, int, float>
-  L26628 W26628 int        m_CBasePlayerWeapon_DefaultShotgunReload class IHookChainRegistryClassImpl<_Bool, class CBasePlayerWeapon, int, int, float, float, const char *, const char *>
-  L26884 W26884 int        m_CBasePlayer_DropIdlePlayer   class IHookChainRegistryClassImpl<void, class CBasePlayer, const char *>
-  L27140 W27140 int        m_CreateWeaponBox              class IHookChainRegistryImpl<class CWeaponBox *, class CBasePlayerItem *, class CBasePlayer *, const char *, class Vector &, class Vector &, class Vector &, float, _Bool>
-  L27396 W27396 int        m_SpawnHeadGib                 class IHookChainRegistryImpl<class CGib *, struct entvars_s *>
-  L27652 W27652 int        m_SpawnRandomGibs              class IHookChainRegistryImpl<void, struct entvars_s *, int, int>
-  L27908 W27908 int        m_CGib_Spawn                   class IHookChainRegistryClassImpl<void, class CGib, const char *>
-  L28164 W28164 int        m_CGib_BounceGibTouch          class IHookChainRegistryClassImpl<void, class CGib, class CBaseEntity *>
-  L28420 W28420 int        m_CGib_WaitTillLand            class IHookChainRegistryClassImpl<void, class CGib>
-  L28676 W28676 int        m_CBaseEntity_FireBullets      class IHookChainRegistryClassImpl<void, class CBaseEntity, unsigned long, class Vector &, class Vector &, class Vector &, float, int, int, int, struct entvars_s *>
-  L28932 W28932 int        m_CBaseEntity_FireBuckshots    class IHookChainRegistryClassImpl<void, class CBaseEntity, unsigned long, class Vector &, class Vector &, class Vector &, float, int, int, struct entvars_s *>
-  L29188 W29188 int        m_CBaseEntity_FireBullets3     class IHookChainRegistryClassImpl<class Vector &, class CBaseEntity, class Vector &, class Vector &, float, float, int, int, int, float, struct entvars_s *, _Bool, int>
-  L29444 W29444 int        m_CBasePlayer_Observer_SetMode class IHookChainRegistryClassImpl<void, class CBasePlayer, int>
-  L29700 W29700 int        m_CBasePlayer_Observer_FindNextPlayer class IHookChainRegistryClassImpl<void, class CBasePlayer, _Bool, const char *>
-  L29956 W29956 int        m_CBasePlayer_Pain             class IHookChainRegistryClassImpl<void, class CBasePlayer, int, _Bool>
-  L30212 W30212 int        m_CBasePlayer_DeathSound       class IHookChainRegistryClassImpl<void, class CBasePlayer>
-  L30468 W30468 int        m_CBasePlayer_JoiningThink     class IHookChainRegistryClassImpl<void, class CBasePlayer>
-  L30724 W30724 int        m_FreeGameRules                class IHookChainRegistryImpl<void, class CGameRules **>
-  L30980 W30980 int        m_PM_LadderMove                class IHookChainRegistryImpl<void, struct physent_s *>
-  L31236 W31236 int        m_PM_WaterJump                 class IHookChainRegistryImpl<void>
-  L31492 W31492 int        m_PM_CheckWaterJump            class IHookChainRegistryImpl<void>
-  L31748 W31748 int        m_PM_Jump                      class IHookChainRegistryImpl<void>
-  L32004 W32004 int        m_PM_Duck                      class IHookChainRegistryImpl<void>
-  L32260 W32260 int        m_PM_UnDuck                    class IHookChainRegistryImpl<void>
-  L32516 W32516 int        m_PM_PlayStepSound             class IHookChainRegistryImpl<void, int, float>
-  L32772 W32772 int        m_PM_AirAccelerate             class IHookChainRegistryImpl<void, float *, float, float>
-  L33028 W33028 int        m_ClearMultiDamage             class IHookChainRegistryImpl<void>
-  L33284 W33284 int        m_AddMultiDamage               class IHookChainRegistryImpl<void, struct entvars_s *, class CBaseEntity *, float, int>
-  L33540 W33540 int        m_ApplyMultiDamage             class IHookChainRegistryImpl<void, struct entvars_s *, struct entvars_s *>
-  L33796 W33796 int        m_BuyItem                      class IHookChainRegistryImpl<void, class CBasePlayer *, int>
-  L34052 W34052 int        m_CSGameRules_Think            class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay>
-  L34308 W34308 int        m_CSGameRules_TeamFull         class IHookChainRegistryClassEmptyImpl<int, class CHalfLifeMultiplay, int>
-  L34564 W34564 int        m_CSGameRules_TeamStacked      class IHookChainRegistryClassEmptyImpl<int, class CHalfLifeMultiplay, int, int>
-  L34820 W34820 int        m_CSGameRules_PlayerGotWeapon  class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay, class CBasePlayer *, class CBasePlayerItem *>
-  L35076 W35076 int        m_CBotManager_OnEvent          class IHookChainRegistryClassEmptyImpl<void, class CBotManager, enum GameEventType, class CBaseEntity *, class CBaseEntity *>
-  L35332 W35332 int        m_CBasePlayer_CheckTimeBasedDamage class IHookChainRegistryClassImpl<void, class CBasePlayer>
-  L35588 W35588 int        m_CBasePlayer_EntSelectSpawnPoint class IHookChainRegistryClassImpl<struct edict_s *, class CBasePlayer>
-  L35844 W35844 int        m_CBasePlayerWeapon_ItemPostFrame class IHookChainRegistryClassImpl<void, class CBasePlayerWeapon>
-  L36100 W36100 int        m_CBasePlayerWeapon_KickBack   class IHookChainRegistryClassImpl<void, class CBasePlayerWeapon, float, float, float, float, float, float, int>
-  L36356 W36356 int        m_CBasePlayerWeapon_SendWeaponAnim class IHookChainRegistryClassImpl<void, class CBasePlayerWeapon, int, int>
-  L36612 W36612 int        m_CSGameRules_SendDeathMessage class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay, class CBaseEntity *, class CBasePlayer *, class CBasePlayer *, struct entvars_s *, const char *, int, int>
-  L36868 W36868 int        m_CBasePlayer_PlayerDeathThink class IHookChainRegistryClassImpl<void, class CBasePlayer>
-  L37124 W37124 int        m_CBasePlayer_Observer_Think   class IHookChainRegistryClassImpl<void, class CBasePlayer>
-  L37380 W37380 int        m_CBasePlayer_RemoveAllItems   class IHookChainRegistryClassImpl<void, class CBasePlayer, int>
-  L37636 W37636 int        m_CBasePlayer_UpdateStatusBar  class IHookChainRegistryClassImpl<void, class CBasePlayer>
-  L37892 W37892 int        m_CBasePlayer_TakeDamageImpulse class IHookChainRegistryClassImpl<void, class CBasePlayer, class CBasePlayer *, float, float>
-  L38148 W38148 int        m_SendSayMessage               class IHookChainRegistryImpl<void, class CBasePlayer *, const char *, int, const char *, const char *, const char *, _Bool, const char *, _Bool>
+  L4     W4     struct:IHookChainRegistryClassImpl<void, class CBasePlayer> m_CBasePlayer_Spawn            class IHookChainRegistryClassImpl<void, class CBasePlayer>
+  L260   W260   struct:IHookChainRegistryClassImpl<void, class CBasePlayer> m_CBasePlayer_Precache         class IHookChainRegistryClassImpl<void, class CBasePlayer>
+  L516   W516   struct:IHookChainRegistryClassImpl<int, class CBasePlayer> m_CBasePlayer_ObjectCaps       class IHookChainRegistryClassImpl<int, class CBasePlayer>
+  L772   W772   struct:IHookChainRegistryClassImpl<int, class CBasePlayer> m_CBasePlayer_Classify         class IHookChainRegistryClassImpl<int, class CBasePlayer>
+  L1028  W1028  struct:IHookChainRegistryClassImpl<void, class CBasePlayer, struct entvars_s *, float, class Vector &, struct TraceResult *, int> m_CBasePlayer_TraceAttack      class IHookChainRegistryClassImpl<void, class CBasePlayer, struct entvars_s *, float, class Vector &, struct TraceResult *, int>
+  L1284  W1284  struct:IHookChainRegistryClassImpl<int, class CBasePlayer, struct entvars_s *, struct entvars_s *, float &, int> m_CBasePlayer_TakeDamage       class IHookChainRegistryClassImpl<int, class CBasePlayer, struct entvars_s *, struct entvars_s *, float &, int>
+  L1540  W1540  struct:IHookChainRegistryClassImpl<int, class CBasePlayer, float, int> m_CBasePlayer_TakeHealth       class IHookChainRegistryClassImpl<int, class CBasePlayer, float, int>
+  L1796  W1796  struct:IHookChainRegistryClassImpl<void, class CBasePlayer, struct entvars_s *, int> m_CBasePlayer_Killed           class IHookChainRegistryClassImpl<void, class CBasePlayer, struct entvars_s *, int>
+  L2052  W2052  struct:IHookChainRegistryClassImpl<void, class CBasePlayer, int, int> m_CBasePlayer_AddPoints        class IHookChainRegistryClassImpl<void, class CBasePlayer, int, int>
+  L2308  W2308  struct:IHookChainRegistryClassImpl<void, class CBasePlayer, int, int> m_CBasePlayer_AddPointsToTeam  class IHookChainRegistryClassImpl<void, class CBasePlayer, int, int>
+  L2564  W2564  struct:IHookChainRegistryClassImpl<int, class CBasePlayer, class CBasePlayerItem *> m_CBasePlayer_AddPlayerItem    class IHookChainRegistryClassImpl<int, class CBasePlayer, class CBasePlayerItem *>
+  L2820  W2820  struct:IHookChainRegistryClassImpl<int, class CBasePlayer, class CBasePlayerItem *> m_CBasePlayer_RemovePlayerItem class IHookChainRegistryClassImpl<int, class CBasePlayer, class CBasePlayerItem *>
+  L3076  W3076  struct:IHookChainRegistryClassImpl<int, class CBasePlayer, int, char *, int> m_CBasePlayer_GiveAmmo         class IHookChainRegistryClassImpl<int, class CBasePlayer, int, const char *, int>
+  L3332  W3332  struct:IHookChainRegistryClassImpl<void, class CBasePlayer> m_CBasePlayer_ResetMaxSpeed    class IHookChainRegistryClassImpl<void, class CBasePlayer>
+  L3588  W3588  struct:IHookChainRegistryClassImpl<void, class CBasePlayer> m_CBasePlayer_Jump             class IHookChainRegistryClassImpl<void, class CBasePlayer>
+  L3844  W3844  struct:IHookChainRegistryClassImpl<void, class CBasePlayer> m_CBasePlayer_Duck             class IHookChainRegistryClassImpl<void, class CBasePlayer>
+  L4100  W4100  struct:IHookChainRegistryClassImpl<void, class CBasePlayer> m_CBasePlayer_PreThink         class IHookChainRegistryClassImpl<void, class CBasePlayer>
+  L4356  W4356  struct:IHookChainRegistryClassImpl<void, class CBasePlayer> m_CBasePlayer_PostThink        class IHookChainRegistryClassImpl<void, class CBasePlayer>
+  L4612  W4612  struct:IHookChainRegistryClassImpl<void, class CBasePlayer> m_CBasePlayer_UpdateClientData class IHookChainRegistryClassImpl<void, class CBasePlayer>
+  L4868  W4868  struct:IHookChainRegistryClassImpl<void, class CBasePlayer> m_CBasePlayer_ImpulseCommands  class IHookChainRegistryClassImpl<void, class CBasePlayer>
+  L5124  W5124  struct:IHookChainRegistryClassImpl<void, class CBasePlayer> m_CBasePlayer_RoundRespawn     class IHookChainRegistryClassImpl<void, class CBasePlayer>
+  L5380  W5380  struct:IHookChainRegistryClassImpl<void, class CBasePlayer, float, float, float, int> m_CBasePlayer_Blind            class IHookChainRegistryClassImpl<void, class CBasePlayer, float, float, float, int>
+  L5636  W5636  struct:IHookChainRegistryClassImpl<class CBasePlayer *, class CBasePlayer, int, _Bool> m_CBasePlayer_Observer_IsValidTarget class IHookChainRegistryClassImpl<class CBasePlayer *, class CBasePlayer, int, _Bool>
+  L5892  W5892  struct:IHookChainRegistryClassImpl<void, class CBasePlayer, enum PLAYER_ANIM> m_CBasePlayer_SetAnimation     class IHookChainRegistryClassImpl<void, class CBasePlayer, enum PLAYER_ANIM>
+  L6148  W6148  struct:IHookChainRegistryClassImpl<void, class CBasePlayer> m_CBasePlayer_GiveDefaultItems class IHookChainRegistryClassImpl<void, class CBasePlayer>
+  L6404  W6404  struct:IHookChainRegistryClassImpl<class CBaseEntity *, class CBasePlayer, char *> m_CBasePlayer_GiveNamedItem    class IHookChainRegistryClassImpl<class CBaseEntity *, class CBasePlayer, const char *>
+  L6660  W6660  struct:IHookChainRegistryClassImpl<void, class CBasePlayer, int, enum RewardType, _Bool> m_CBasePlayer_AddAccount       class IHookChainRegistryClassImpl<void, class CBasePlayer, int, enum RewardType, _Bool>
+  L6916  W6916  struct:IHookChainRegistryClassImpl<void, class CBasePlayer, _Bool> m_CBasePlayer_GiveShield       class IHookChainRegistryClassImpl<void, class CBasePlayer, _Bool>
+  L7172  W7172  struct:IHookChainRegistryClassImpl<void, class CBasePlayer, char *, char *> m_CBasePlayer_SetClientUserInfoModel class IHookChainRegistryClassImpl<void, class CBasePlayer, char *, char *>
+  L7428  W7428  struct:IHookChainRegistryClassImpl<_Bool, class CBasePlayer, char *, char *> m_CBasePlayer_SetClientUserInfoName class IHookChainRegistryClassImpl<_Bool, class CBasePlayer, char *, char *>
+  L7684  W7684  struct:IHookChainRegistryClassImpl<_Bool, class CBasePlayer, enum ItemID, enum ItemRestType> m_CBasePlayer_HasRestrictItem  class IHookChainRegistryClassImpl<_Bool, class CBasePlayer, enum ItemID, enum ItemRestType>
+  L7940  W7940  struct:IHookChainRegistryClassImpl<class CBaseEntity *, class CBasePlayer, char *> m_CBasePlayer_DropPlayerItem   class IHookChainRegistryClassImpl<class CBaseEntity *, class CBasePlayer, const char *>
+  L8196  W8196  struct:IHookChainRegistryClassImpl<class CBaseEntity *, class CBasePlayer, _Bool> m_CBasePlayer_DropShield       class IHookChainRegistryClassImpl<class CBaseEntity *, class CBasePlayer, _Bool>
+  L8452  W8452  struct:IHookChainRegistryClassImpl<void, class CBasePlayer, _Bool, _Bool> m_CBasePlayer_OnSpawnEquip     class IHookChainRegistryClassImpl<void, class CBasePlayer, _Bool, _Bool>
+  L8708  W8708  struct:IHookChainRegistryClassImpl<void, class CBasePlayer, char *, char *, short, _Bool> m_CBasePlayer_Radio            class IHookChainRegistryClassImpl<void, class CBasePlayer, const char *, const char *, short, _Bool>
+  L8964  W8964  struct:IHookChainRegistryClassImpl<void, class CBasePlayer> m_CBasePlayer_Disappear        class IHookChainRegistryClassImpl<void, class CBasePlayer>
+  L9220  W9220  struct:IHookChainRegistryClassImpl<void, class CBasePlayer> m_CBasePlayer_MakeVIP          class IHookChainRegistryClassImpl<void, class CBasePlayer>
+  L9476  W9476  struct:IHookChainRegistryClassImpl<_Bool, class CBasePlayer> m_CBasePlayer_MakeBomber       class IHookChainRegistryClassImpl<_Bool, class CBasePlayer>
+  L9732  W9732  struct:IHookChainRegistryClassImpl<void, class CBasePlayer, class Vector &, class Vector &> m_CBasePlayer_StartObserver    class IHookChainRegistryClassImpl<void, class CBasePlayer, class Vector &, class Vector &>
+  L9988  W9988  struct:IHookChainRegistryClassImpl<_Bool, class CBasePlayer> m_CBasePlayer_GetIntoGame      class IHookChainRegistryClassImpl<_Bool, class CBasePlayer>
+  L10244 W10244 struct:IHookChainRegistryClassImpl<void, class CBaseAnimating> m_CBaseAnimating_ResetSequenceInfo class IHookChainRegistryClassImpl<void, class CBaseAnimating>
+  L10500 W10500 struct:IHookChainRegistryImpl<int, class CBasePlayer *> m_GetForceCamera               class IHookChainRegistryImpl<int, class CBasePlayer *>
+  L10756 W10756 struct:IHookChainRegistryImpl<void, class CBasePlayer *, struct entvars_s *, struct entvars_s *, float, float, int, class Vector &> m_PlayerBlind                  class IHookChainRegistryImpl<void, class CBasePlayer *, struct entvars_s *, struct entvars_s *, float, float, int, class Vector &>
+  L11012 W11012 struct:IHookChainRegistryImpl<void, class CBasePlayer *, struct entvars_s *, struct entvars_s *, class Vector &, class Vector &, struct TraceResult *> m_RadiusFlash_TraceLine        class IHookChainRegistryImpl<void, class CBasePlayer *, struct entvars_s *, struct entvars_s *, class Vector &, class Vector &, struct TraceResult *>
+  L11268 W11268 struct:IHookChainRegistryClassEmptyImpl<_Bool, class CHalfLifeMultiplay, int, enum ScenarioEventEndRound, float> m_RoundEnd                     class IHookChainRegistryClassEmptyImpl<_Bool, class CHalfLifeMultiplay, int, enum ScenarioEventEndRound, float>
+  L11524 W11524 struct:IHookChainRegistryImpl<class CGameRules *> m_InstallGameRules             class IHookChainRegistryImpl<class CGameRules *>
+  L11780 W11780 struct:IHookChainRegistryImpl<void, struct playermove_s *> m_PM_Init                      class IHookChainRegistryImpl<void, struct playermove_s *>
+  L12036 W12036 struct:IHookChainRegistryImpl<void, struct playermove_s *, int> m_PM_Move                      class IHookChainRegistryImpl<void, struct playermove_s *, int>
+  L12292 W12292 struct:IHookChainRegistryImpl<void, int> m_PM_AirMove                   class IHookChainRegistryImpl<void, int>
+  L12548 W12548 struct:IHookChainRegistryImpl<void, class CBasePlayer *, int> m_HandleMenu_ChooseAppearance  class IHookChainRegistryImpl<void, class CBasePlayer *, int>
+  L12804 W12804 struct:IHookChainRegistryImpl<int, class CBasePlayer *, int> m_HandleMenu_ChooseTeam        class IHookChainRegistryImpl<int, class CBasePlayer *, int>
+  L13060 W13060 struct:IHookChainRegistryImpl<void, class CBasePlayer *, int, int, int, char *> m_ShowMenu                     class IHookChainRegistryImpl<void, class CBasePlayer *, int, int, int, char *>
+  L13316 W13316 struct:IHookChainRegistryImpl<void, class CBasePlayer *, int, int, char *> m_ShowVGUIMenu                 class IHookChainRegistryImpl<void, class CBasePlayer *, int, int, char *>
+  L13572 W13572 struct:IHookChainRegistryImpl<_Bool, class CBasePlayer *, class CBasePlayerItem *, _Bool> m_BuyGunAmmo                   class IHookChainRegistryImpl<_Bool, class CBasePlayer *, class CBasePlayerItem *, _Bool>
+  L13828 W13828 struct:IHookChainRegistryImpl<class CBaseEntity *, class CBasePlayer *, enum WeaponIdType> m_BuyWeaponByWeaponID          class IHookChainRegistryImpl<class CBaseEntity *, class CBasePlayer *, enum WeaponIdType>
+  L14084 W14084 struct:IHookChainRegistryImpl<void, struct edict_s *, char *, char *> m_InternalCommand              class IHookChainRegistryImpl<void, struct edict_s *, const char *, const char *>
+  L14340 W14340 struct:IHookChainRegistryClassEmptyImpl<int, class CHalfLifeMultiplay, class CBasePlayer *, class CBasePlayerItem *> m_CSGameRules_FShouldSwitchWeapon class IHookChainRegistryClassEmptyImpl<int, class CHalfLifeMultiplay, class CBasePlayer *, class CBasePlayerItem *>
+  L14596 W14596 struct:IHookChainRegistryClassEmptyImpl<int, class CHalfLifeMultiplay, class CBasePlayer *, class CBasePlayerItem *> m_CSGameRules_GetNextBestWeapon class IHookChainRegistryClassEmptyImpl<int, class CHalfLifeMultiplay, class CBasePlayer *, class CBasePlayerItem *>
+  L14852 W14852 struct:IHookChainRegistryClassEmptyImpl<float, class CHalfLifeMultiplay, class CBasePlayer *> m_CSGameRules_FlPlayerFallDamage class IHookChainRegistryClassEmptyImpl<float, class CHalfLifeMultiplay, class CBasePlayer *>
+  L15108 W15108 struct:IHookChainRegistryClassEmptyImpl<int, class CHalfLifeMultiplay, class CBasePlayer *, class CBaseEntity *> m_CSGameRules_FPlayerCanTakeDamage class IHookChainRegistryClassEmptyImpl<int, class CHalfLifeMultiplay, class CBasePlayer *, class CBaseEntity *>
+  L15364 W15364 struct:IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay, class CBasePlayer *> m_CSGameRules_PlayerSpawn      class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay, class CBasePlayer *>
+  L15620 W15620 struct:IHookChainRegistryClassEmptyImpl<int, class CHalfLifeMultiplay, class CBasePlayer *> m_CSGameRules_FPlayerCanRespawn class IHookChainRegistryClassEmptyImpl<int, class CHalfLifeMultiplay, class CBasePlayer *>
+  L15876 W15876 struct:IHookChainRegistryClassEmptyImpl<struct edict_s *, class CHalfLifeMultiplay, class CBasePlayer *> m_CSGameRules_GetPlayerSpawnSpot class IHookChainRegistryClassEmptyImpl<struct edict_s *, class CHalfLifeMultiplay, class CBasePlayer *>
+  L16132 W16132 struct:IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay, class CBasePlayer *, char *> m_CSGameRules_ClientUserInfoChanged class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay, class CBasePlayer *, char *>
+  L16388 W16388 struct:IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay, class CBasePlayer *, struct entvars_s *, struct entvars_s *> m_CSGameRules_PlayerKilled     class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay, class CBasePlayer *, struct entvars_s *, struct entvars_s *>
+  L16644 W16644 struct:IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay, class CBasePlayer *, struct entvars_s *, struct entvars_s *> m_CSGameRules_DeathNotice      class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay, class CBasePlayer *, struct entvars_s *, struct entvars_s *>
+  L16900 W16900 struct:IHookChainRegistryClassEmptyImpl<int, class CHalfLifeMultiplay, class CBasePlayer *, class CBasePlayerItem *> m_CSGameRules_CanHavePlayerItem class IHookChainRegistryClassEmptyImpl<int, class CHalfLifeMultiplay, class CBasePlayer *, class CBasePlayerItem *>
+  L17156 W17156 struct:IHookChainRegistryClassEmptyImpl<int, class CHalfLifeMultiplay, class CBasePlayer *> m_CSGameRules_DeadPlayerWeapons class IHookChainRegistryClassEmptyImpl<int, class CHalfLifeMultiplay, class CBasePlayer *>
+  L17412 W17412 struct:IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay> m_CSGameRules_ServerDeactivate class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay>
+  L17668 W17668 struct:IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay> m_CSGameRules_CheckMapConditions class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay>
+  L17924 W17924 struct:IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay> m_CSGameRules_CleanUpMap       class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay>
+  L18180 W18180 struct:IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay> m_CSGameRules_RestartRound     class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay>
+  L18436 W18436 struct:IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay> m_CSGameRules_CheckWinConditions class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay>
+  L18692 W18692 struct:IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay> m_CSGameRules_RemoveGuns       class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay>
+  L18948 W18948 struct:IHookChainRegistryClassEmptyImpl<class CBasePlayer *, class CHalfLifeMultiplay> m_CSGameRules_GiveC4           class IHookChainRegistryClassEmptyImpl<class CBasePlayer *, class CHalfLifeMultiplay>
+  L19204 W19204 struct:IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay> m_CSGameRules_ChangeLevel      class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay>
+  L19460 W19460 struct:IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay> m_CSGameRules_GoToIntermission class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay>
+  L19716 W19716 struct:IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay> m_CSGameRules_BalanceTeams     class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay>
+  L19972 W19972 struct:IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay> m_CSGameRules_OnRoundFreezeEnd class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay>
+  L20228 W20228 struct:IHookChainRegistryImpl<void> m_PM_UpdateStepSound           class IHookChainRegistryImpl<void>
+  L20484 W20484 struct:IHookChainRegistryClassImpl<void, class CBasePlayer> m_CBasePlayer_StartDeathCam    class IHookChainRegistryClassImpl<void, class CBasePlayer>
+  L20740 W20740 struct:IHookChainRegistryClassImpl<void, class CBasePlayer> m_CBasePlayer_SwitchTeam       class IHookChainRegistryClassImpl<void, class CBasePlayer>
+  L20996 W20996 struct:IHookChainRegistryClassImpl<_Bool, class CBasePlayer, enum TeamName> m_CBasePlayer_CanSwitchTeam    class IHookChainRegistryClassImpl<_Bool, class CBasePlayer, enum TeamName>
+  L21252 W21252 struct:IHookChainRegistryClassImpl<class CGrenade *, class CBasePlayer, class CBasePlayerWeapon *, class Vector &, class Vector &, float, unsigned short> m_CBasePlayer_ThrowGrenade     class IHookChainRegistryClassImpl<class CGrenade *, class CBasePlayer, class CBasePlayerWeapon *, class Vector &, class Vector &, float, unsigned short>
+  L21508 W21508 struct:IHookChainRegistryClassEmptyImpl<_Bool, class CCStrikeGameMgrHelper, class CBasePlayer *, class CBasePlayer *> m_CSGameRules_CanPlayerHearPlayer class IHookChainRegistryClassEmptyImpl<_Bool, class CCStrikeGameMgrHelper, class CBasePlayer *, class CBasePlayer *>
+  L21764 W21764 struct:IHookChainRegistryClassImpl<void, class CWeaponBox, char *> m_CWeaponBox_SetModel          class IHookChainRegistryClassImpl<void, class CWeaponBox, const char *>
+  L22020 W22020 struct:IHookChainRegistryClassImpl<void, class CGrenade, class CBasePlayer *> m_CGrenade_DefuseBombStart     class IHookChainRegistryClassImpl<void, class CGrenade, class CBasePlayer *>
+  L22276 W22276 struct:IHookChainRegistryClassImpl<void, class CGrenade, class CBasePlayer *, _Bool> m_CGrenade_DefuseBombEnd       class IHookChainRegistryClassImpl<void, class CGrenade, class CBasePlayer *, _Bool>
+  L22532 W22532 struct:IHookChainRegistryClassImpl<void, class CGrenade, struct TraceResult *, int> m_CGrenade_ExplodeHeGrenade    class IHookChainRegistryClassImpl<void, class CGrenade, struct TraceResult *, int>
+  L22788 W22788 struct:IHookChainRegistryClassImpl<void, class CGrenade, struct TraceResult *, int> m_CGrenade_ExplodeFlashbang    class IHookChainRegistryClassImpl<void, class CGrenade, struct TraceResult *, int>
+  L23044 W23044 struct:IHookChainRegistryClassImpl<void, class CGrenade> m_CGrenade_ExplodeSmokeGrenade class IHookChainRegistryClassImpl<void, class CGrenade>
+  L23300 W23300 struct:IHookChainRegistryClassImpl<void, class CGrenade, struct TraceResult *, int> m_CGrenade_ExplodeBomb         class IHookChainRegistryClassImpl<void, class CGrenade, struct TraceResult *, int>
+  L23556 W23556 struct:IHookChainRegistryImpl<class CGrenade *, struct entvars_s *, class Vector &, class Vector &, float, int, unsigned short> m_ThrowHeGrenade               class IHookChainRegistryImpl<class CGrenade *, struct entvars_s *, class Vector &, class Vector &, float, int, unsigned short>
+  L23812 W23812 struct:IHookChainRegistryImpl<class CGrenade *, struct entvars_s *, class Vector &, class Vector &, float> m_ThrowFlashbang               class IHookChainRegistryImpl<class CGrenade *, struct entvars_s *, class Vector &, class Vector &, float>
+  L24068 W24068 struct:IHookChainRegistryImpl<class CGrenade *, struct entvars_s *, class Vector &, class Vector &, float, unsigned short> m_ThrowSmokeGrenade            class IHookChainRegistryImpl<class CGrenade *, struct entvars_s *, class Vector &, class Vector &, float, unsigned short>
+  L24324 W24324 struct:IHookChainRegistryImpl<class CGrenade *, struct entvars_s *, class Vector &, class Vector &> m_PlantBomb                    class IHookChainRegistryImpl<class CGrenade *, struct entvars_s *, class Vector &, class Vector &>
+  L24580 W24580 struct:IHookChainRegistryClassImpl<void, class CBasePlayer, float> m_CBasePlayer_SetSpawnProtection class IHookChainRegistryClassImpl<void, class CBasePlayer, float>
+  L24836 W24836 struct:IHookChainRegistryClassImpl<void, class CBasePlayer> m_CBasePlayer_RemoveSpawnProtection class IHookChainRegistryClassImpl<void, class CBasePlayer>
+  L25092 W25092 struct:IHookChainRegistryImpl<_Bool, class Vector &, class Vector &, struct entvars_s *, struct edict_s *> m_IsPenetrableEntity           class IHookChainRegistryImpl<_Bool, class Vector &, class Vector &, struct entvars_s *, struct edict_s *>
+  L25348 W25348 struct:IHookChainRegistryClassImpl<_Bool, class CBasePlayer, char *, float, _Bool, _Bool> m_CBasePlayer_HintMessageEx    class IHookChainRegistryClassImpl<_Bool, class CBasePlayer, const char *, float, _Bool, _Bool>
+  L25604 W25604 struct:IHookChainRegistryClassImpl<void, class CBasePlayer> m_CBasePlayer_UseEmpty         class IHookChainRegistryClassImpl<void, class CBasePlayer>
+  L25860 W25860 struct:IHookChainRegistryClassImpl<int, class CBasePlayerWeapon> m_CBasePlayerWeapon_CanDeploy  class IHookChainRegistryClassImpl<int, class CBasePlayerWeapon>
+  L26116 W26116 struct:IHookChainRegistryClassImpl<int, class CBasePlayerWeapon, char *, char *, int, char *, int> m_CBasePlayerWeapon_DefaultDeploy class IHookChainRegistryClassImpl<int, class CBasePlayerWeapon, char *, char *, int, char *, int>
+  L26372 W26372 struct:IHookChainRegistryClassImpl<int, class CBasePlayerWeapon, int, int, float> m_CBasePlayerWeapon_DefaultReload class IHookChainRegistryClassImpl<int, class CBasePlayerWeapon, int, int, float>
+  L26628 W26628 struct:IHookChainRegistryClassImpl<_Bool, class CBasePlayerWeapon, int, int, float, float, char *, char *> m_CBasePlayerWeapon_DefaultShotgunReload class IHookChainRegistryClassImpl<_Bool, class CBasePlayerWeapon, int, int, float, float, const char *, const char *>
+  L26884 W26884 struct:IHookChainRegistryClassImpl<void, class CBasePlayer, char *> m_CBasePlayer_DropIdlePlayer   class IHookChainRegistryClassImpl<void, class CBasePlayer, const char *>
+  L27140 W27140 struct:IHookChainRegistryImpl<class CWeaponBox *, class CBasePlayerItem *, class CBasePlayer *, char *, class Vector &, class Vector &, class Vector &, float, _Bool> m_CreateWeaponBox              class IHookChainRegistryImpl<class CWeaponBox *, class CBasePlayerItem *, class CBasePlayer *, const char *, class Vector &, class Vector &, class Vector &, float, _Bool>
+  L27396 W27396 struct:IHookChainRegistryImpl<class CGib *, struct entvars_s *> m_SpawnHeadGib                 class IHookChainRegistryImpl<class CGib *, struct entvars_s *>
+  L27652 W27652 struct:IHookChainRegistryImpl<void, struct entvars_s *, int, int> m_SpawnRandomGibs              class IHookChainRegistryImpl<void, struct entvars_s *, int, int>
+  L27908 W27908 struct:IHookChainRegistryClassImpl<void, class CGib, char *> m_CGib_Spawn                   class IHookChainRegistryClassImpl<void, class CGib, const char *>
+  L28164 W28164 struct:IHookChainRegistryClassImpl<void, class CGib, class CBaseEntity *> m_CGib_BounceGibTouch          class IHookChainRegistryClassImpl<void, class CGib, class CBaseEntity *>
+  L28420 W28420 struct:IHookChainRegistryClassImpl<void, class CGib> m_CGib_WaitTillLand            class IHookChainRegistryClassImpl<void, class CGib>
+  L28676 W28676 struct:IHookChainRegistryClassImpl<void, class CBaseEntity, unsigned long, class Vector &, class Vector &, class Vector &, float, int, int, int, struct entvars_s *> m_CBaseEntity_FireBullets      class IHookChainRegistryClassImpl<void, class CBaseEntity, unsigned long, class Vector &, class Vector &, class Vector &, float, int, int, int, struct entvars_s *>
+  L28932 W28932 struct:IHookChainRegistryClassImpl<void, class CBaseEntity, unsigned long, class Vector &, class Vector &, class Vector &, float, int, int, struct entvars_s *> m_CBaseEntity_FireBuckshots    class IHookChainRegistryClassImpl<void, class CBaseEntity, unsigned long, class Vector &, class Vector &, class Vector &, float, int, int, struct entvars_s *>
+  L29188 W29188 struct:IHookChainRegistryClassImpl<class Vector &, class CBaseEntity, class Vector &, class Vector &, float, float, int, int, int, float, struct entvars_s *, _Bool, int> m_CBaseEntity_FireBullets3     class IHookChainRegistryClassImpl<class Vector &, class CBaseEntity, class Vector &, class Vector &, float, float, int, int, int, float, struct entvars_s *, _Bool, int>
+  L29444 W29444 struct:IHookChainRegistryClassImpl<void, class CBasePlayer, int> m_CBasePlayer_Observer_SetMode class IHookChainRegistryClassImpl<void, class CBasePlayer, int>
+  L29700 W29700 struct:IHookChainRegistryClassImpl<void, class CBasePlayer, _Bool, char *> m_CBasePlayer_Observer_FindNextPlayer class IHookChainRegistryClassImpl<void, class CBasePlayer, _Bool, const char *>
+  L29956 W29956 struct:IHookChainRegistryClassImpl<void, class CBasePlayer, int, _Bool> m_CBasePlayer_Pain             class IHookChainRegistryClassImpl<void, class CBasePlayer, int, _Bool>
+  L30212 W30212 struct:IHookChainRegistryClassImpl<void, class CBasePlayer> m_CBasePlayer_DeathSound       class IHookChainRegistryClassImpl<void, class CBasePlayer>
+  L30468 W30468 struct:IHookChainRegistryClassImpl<void, class CBasePlayer> m_CBasePlayer_JoiningThink     class IHookChainRegistryClassImpl<void, class CBasePlayer>
+  L30724 W30724 struct:IHookChainRegistryImpl<void, class CGameRules **> m_FreeGameRules                class IHookChainRegistryImpl<void, class CGameRules **>
+  L30980 W30980 struct:IHookChainRegistryImpl<void, struct physent_s *> m_PM_LadderMove                class IHookChainRegistryImpl<void, struct physent_s *>
+  L31236 W31236 struct:IHookChainRegistryImpl<void> m_PM_WaterJump                 class IHookChainRegistryImpl<void>
+  L31492 W31492 struct:IHookChainRegistryImpl<void> m_PM_CheckWaterJump            class IHookChainRegistryImpl<void>
+  L31748 W31748 struct:IHookChainRegistryImpl<void> m_PM_Jump                      class IHookChainRegistryImpl<void>
+  L32004 W32004 struct:IHookChainRegistryImpl<void> m_PM_Duck                      class IHookChainRegistryImpl<void>
+  L32260 W32260 struct:IHookChainRegistryImpl<void> m_PM_UnDuck                    class IHookChainRegistryImpl<void>
+  L32516 W32516 struct:IHookChainRegistryImpl<void, int, float> m_PM_PlayStepSound             class IHookChainRegistryImpl<void, int, float>
+  L32772 W32772 struct:IHookChainRegistryImpl<void, float *, float, float> m_PM_AirAccelerate             class IHookChainRegistryImpl<void, float *, float, float>
+  L33028 W33028 struct:IHookChainRegistryImpl<void> m_ClearMultiDamage             class IHookChainRegistryImpl<void>
+  L33284 W33284 struct:IHookChainRegistryImpl<void, struct entvars_s *, class CBaseEntity *, float, int> m_AddMultiDamage               class IHookChainRegistryImpl<void, struct entvars_s *, class CBaseEntity *, float, int>
+  L33540 W33540 struct:IHookChainRegistryImpl<void, struct entvars_s *, struct entvars_s *> m_ApplyMultiDamage             class IHookChainRegistryImpl<void, struct entvars_s *, struct entvars_s *>
+  L33796 W33796 struct:IHookChainRegistryImpl<void, class CBasePlayer *, int> m_BuyItem                      class IHookChainRegistryImpl<void, class CBasePlayer *, int>
+  L34052 W34052 struct:IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay> m_CSGameRules_Think            class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay>
+  L34308 W34308 struct:IHookChainRegistryClassEmptyImpl<int, class CHalfLifeMultiplay, int> m_CSGameRules_TeamFull         class IHookChainRegistryClassEmptyImpl<int, class CHalfLifeMultiplay, int>
+  L34564 W34564 struct:IHookChainRegistryClassEmptyImpl<int, class CHalfLifeMultiplay, int, int> m_CSGameRules_TeamStacked      class IHookChainRegistryClassEmptyImpl<int, class CHalfLifeMultiplay, int, int>
+  L34820 W34820 struct:IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay, class CBasePlayer *, class CBasePlayerItem *> m_CSGameRules_PlayerGotWeapon  class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay, class CBasePlayer *, class CBasePlayerItem *>
+  L35076 W35076 struct:IHookChainRegistryClassEmptyImpl<void, class CBotManager, enum GameEventType, class CBaseEntity *, class CBaseEntity *> m_CBotManager_OnEvent          class IHookChainRegistryClassEmptyImpl<void, class CBotManager, enum GameEventType, class CBaseEntity *, class CBaseEntity *>
+  L35332 W35332 struct:IHookChainRegistryClassImpl<void, class CBasePlayer> m_CBasePlayer_CheckTimeBasedDamage class IHookChainRegistryClassImpl<void, class CBasePlayer>
+  L35588 W35588 struct:IHookChainRegistryClassImpl<struct edict_s *, class CBasePlayer> m_CBasePlayer_EntSelectSpawnPoint class IHookChainRegistryClassImpl<struct edict_s *, class CBasePlayer>
+  L35844 W35844 struct:IHookChainRegistryClassImpl<void, class CBasePlayerWeapon> m_CBasePlayerWeapon_ItemPostFrame class IHookChainRegistryClassImpl<void, class CBasePlayerWeapon>
+  L36100 W36100 struct:IHookChainRegistryClassImpl<void, class CBasePlayerWeapon, float, float, float, float, float, float, int> m_CBasePlayerWeapon_KickBack   class IHookChainRegistryClassImpl<void, class CBasePlayerWeapon, float, float, float, float, float, float, int>
+  L36356 W36356 struct:IHookChainRegistryClassImpl<void, class CBasePlayerWeapon, int, int> m_CBasePlayerWeapon_SendWeaponAnim class IHookChainRegistryClassImpl<void, class CBasePlayerWeapon, int, int>
+  L36612 W36612 struct:IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay, class CBaseEntity *, class CBasePlayer *, class CBasePlayer *, struct entvars_s *, char *, int, int> m_CSGameRules_SendDeathMessage class IHookChainRegistryClassEmptyImpl<void, class CHalfLifeMultiplay, class CBaseEntity *, class CBasePlayer *, class CBasePlayer *, struct entvars_s *, const char *, int, int>
+  L36868 W36868 struct:IHookChainRegistryClassImpl<void, class CBasePlayer> m_CBasePlayer_PlayerDeathThink class IHookChainRegistryClassImpl<void, class CBasePlayer>
+  L37124 W37124 struct:IHookChainRegistryClassImpl<void, class CBasePlayer> m_CBasePlayer_Observer_Think   class IHookChainRegistryClassImpl<void, class CBasePlayer>
+  L37380 W37380 struct:IHookChainRegistryClassImpl<void, class CBasePlayer, int> m_CBasePlayer_RemoveAllItems   class IHookChainRegistryClassImpl<void, class CBasePlayer, int>
+  L37636 W37636 struct:IHookChainRegistryClassImpl<void, class CBasePlayer> m_CBasePlayer_UpdateStatusBar  class IHookChainRegistryClassImpl<void, class CBasePlayer>
+  L37892 W37892 struct:IHookChainRegistryClassImpl<void, class CBasePlayer, class CBasePlayer *, float, float> m_CBasePlayer_TakeDamageImpulse class IHookChainRegistryClassImpl<void, class CBasePlayer, class CBasePlayer *, float, float>
+  L38148 W38148 struct:IHookChainRegistryImpl<void, class CBasePlayer *, char *, int, char *, char *, char *, _Bool, char *, _Bool> m_SendSayMessage               class IHookChainRegistryImpl<void, class CBasePlayer *, const char *, int, const char *, const char *, const char *, _Bool, const char *, _Bool>
 
 class CRecharge : CBaseToggle  (size L 332, W 312)
   L312   W292   float      m_flNextCharge                 float
@@ -28254,7 +28254,7 @@ class CRecharge : CBaseToggle  (size L 332, W 312)
   L328   W308   float      m_flSoundTime                  float
 
 class CRenderFxManager : CBaseEntity  (size L 176, W 160)
-  L152   W136   int        m_RenderGroups                 class CUtlMap<int, struct CRenderFxManager::RenderGroup_t>
+  L152   W136   struct:CUtlMap<int, struct CRenderFxManager::RenderGroup_t> m_RenderGroups                 class CUtlMap<int, struct CRenderFxManager::RenderGroup_t>
 
 class CRestore : CSaveRestoreBuffer  (size L 12, W 12)
   L4     W4     int        m_global                       BOOL
@@ -28285,24 +28285,24 @@ class CSG552 : CBasePlayerWeapon  (size L 348, W 332)
 
 class CSGameState  (size L 348, W 348)
   L0     W0     entity     m_owner                        CCSBot *
-  L4     W4     int        m_isRoundOver                  _Bool
+  L4     W4     bool       m_isRoundOver                  _Bool
   L8     W8     int        m_bombState                    BombState
   L12    W12    struct:IntervalTimer m_lastSawBomber                class IntervalTimer
   L16    W16    vec        m_bomberPos                    class Vector
   L28    W28    struct:IntervalTimer m_lastSawLooseBomb             class IntervalTimer
   L32    W32    vec        m_looseBombPos                 class Vector
-  L44    W44    int        m_isBombsiteClear              _Bool[4]  [4]
+  L44    W44    bool       m_isBombsiteClear              _Bool[4]  [4]
   L48    W48    int        m_bombsiteSearchOrder          int[4]  [4]
   L64    W64    int        m_bombsiteCount                int
   L68    W68    int        m_bombsiteSearchIndex          int
   L72    W72    int        m_plantedBombsite              int
-  L76    W76    int        m_isPlantedBombPosKnown        _Bool
+  L76    W76    bool       m_isPlantedBombPosKnown        _Bool
   L80    W80    vec        m_plantedBombPos               class Vector
   L92    W92    int        m_hostage                      struct HostageInfo[12]  [12]
   L332   W332   int        m_hostageCount                 int
   L336   W336   struct:CountdownTimer m_validateInterval             class CountdownTimer
-  L344   W344   int        m_allHostagesRescued           _Bool
-  L345   W345   int        m_haveSomeHostagesBeenTaken    _Bool
+  L344   W344   bool       m_allHostagesRescued           _Bool
+  L345   W345   bool       m_haveSomeHostagesBeenTaken    _Bool
 
 class CSaveRestoreBuffer  (size L 4, W 4)
   L0     W0     ptr        m_pData                        SAVERESTOREDATA *
@@ -28337,7 +28337,7 @@ class CStripWeapons : CPointEntity  (size L 160, W 144)
   L156   W140   int        m_iszSpecialItem               int
 
 class CStuckMonitor  (size L 64, W 64)
-  L0     W0     int        m_isStuck                      _Bool
+  L0     W0     bool       m_isStuck                      _Bool
   L4     W4     vec        m_stuckSpot                    class Vector
   L16    W16    struct:IntervalTimer m_stuckTimer                   class IntervalTimer
   L20    W20    float      m_avgVel                       float[5]  [5]
@@ -28379,11 +28379,11 @@ class CTriggerChangeTarget : CBaseDelay  (size L 164, W 148)
 class CTriggerRandom : CBaseDelay  (size L 260, W 244)
   L160   W144   uint       m_uiTargetsUse                 unsigned int
   L164   W148   string_t   m_iszTargets                   QString[16]  [16]
-  L228   W212   int        m_bActive                      _Bool
+  L228   W212   bool       m_bActive                      _Bool
   L232   W216   float      m_flMinDelay                   float
   L236   W220   float      m_flMaxDelay                   float
   L240   W224   uint       m_uiTargetsFired               unsigned int
-  L244   W228   int        m_bActiveTargets               _Bool[16]  [16]
+  L244   W228   bool       m_bActiveTargets               _Bool[16]  [16]
 
 class CTriggerRelay : CBaseDelay  (size L 164, W 148)
   L160   W144   int        m_triggerType                  USE_TYPE
@@ -28394,17 +28394,17 @@ class CTriggerSetOrigin : CBaseDelay  (size L 1492, W 1476)
   L680   W664   vec        m_vecEntities                  Vector[64]  [64]
   L1448  W1432  vec        m_vecOffset                    class Vector
   L1460  W1444  vec        m_vecAngleOffset               class Vector
-  L1472  W1456  int        m_bAngleInvertX                _Bool
-  L1473  W1457  int        m_bAngleInvertY                _Bool
-  L1474  W1458  int        m_bAngleInvertZ                _Bool
+  L1472  W1456  bool       m_bAngleInvertX                _Bool
+  L1473  W1457  bool       m_bAngleInvertY                _Bool
+  L1474  W1458  bool       m_bAngleInvertZ                _Bool
   L1476  W1460  int        m_entityNum                    int
   L1480  W1464  int        m_triggerType                  int
   L1484  W1468  string_t   m_copyPointer                  class QString
-  L1488  W1472  int        m_bUpdateEntities              _Bool
-  L1489  W1473  int        m_bSetupEntities               _Bool
+  L1488  W1472  bool       m_bUpdateEntities              _Bool
+  L1489  W1473  bool       m_bSetupEntities               _Bool
 
 class CTriggerSetOriginManager  (size L 20, W 20)
-  L0     W0     int        m_Entities                     class CUtlVector<class EntityHandle<class CTriggerSetOrigin> >
+  L0     W0     struct:CUtlVector<class EntityHandle<class CTriggerSetOrigin> > m_Entities                     class CUtlVector<class EntityHandle<class CTriggerSetOrigin> >
 
 class CUMP45 : CBasePlayerWeapon  (size L 348, W 332)
   L336   W320   int        m_iShell                       int
@@ -28443,7 +28443,7 @@ class CWeaponBox : CBaseEntity  (size L 440, W 424)
   L176   W160   string_t   m_rgiszAmmo                    QString[32]  [32]
   L304   W288   int        m_rgAmmo                       int[32]  [32]
   L432   W416   int        m_cAmmoTypes                   int
-  L436   W420   int        m_bIsBomb                      _Bool
+  L436   W420   bool       m_bIsBomb                      _Bool
 
 class CWeaponCycler : CBasePlayerWeapon  (size L 344, W 328)
   L336   W320   int        m_iszModel                     int
@@ -28471,15 +28471,15 @@ class Extent  (size L 24, W 24)
 class FollowState : BotState  (size L 76, W 76)
   L4     W4     ehandle    m_leader                       class EntityHandle<class CBasePlayer>
   L12    W12    vec        m_lastLeaderPos                class Vector
-  L24    W24    int        m_isStopped                    _Bool
+  L24    W24    bool       m_isStopped                    _Bool
   L28    W28    float      m_stoppedTimestamp             float
   L32    W32    int        m_leaderMotionState            enum LeaderMotionStateType
   L36    W36    struct:IntervalTimer m_leaderMotionStateTime        class IntervalTimer
-  L40    W40    int        m_isSneaking                   _Bool
+  L40    W40    bool       m_isSneaking                   _Bool
   L44    W44    float      m_lastSawLeaderTime            float
   L48    W48    struct:CountdownTimer m_repathInterval               class CountdownTimer
   L56    W56    struct:IntervalTimer m_walkTime                     class IntervalTimer
-  L60    W60    int        m_isAtWalkSpeed                _Bool
+  L60    W60    bool       m_isAtWalkSpeed                _Bool
   L64    W64    float      m_waitTime                     float
   L68    W68    struct:CountdownTimer m_idleTimer                    class CountdownTimer
 
@@ -28487,11 +28487,11 @@ class HideState : BotState  (size L 64, W 64)
   L4     W4     ptr        m_searchFromArea               CNavArea *
   L8     W8     float      m_range                        float
   L12    W12    vec        m_hidingSpot                   class Vector
-  L24    W24    int        m_isAtSpot                     _Bool
+  L24    W24    bool       m_isAtSpot                     _Bool
   L28    W28    float      m_duration                     float
-  L32    W32    int        m_isHoldingPosition            _Bool
+  L32    W32    bool       m_isHoldingPosition            _Bool
   L36    W36    float      m_holdPositionTime             float
-  L40    W40    int        m_heardEnemy                   _Bool
+  L40    W40    bool       m_heardEnemy                   _Bool
   L44    W44    float      m_firstHeardEnemyTime          float
   L48    W48    int        m_retry                        int
   L52    W52    vec        m_leaderAnchorPos              class Vector
@@ -28507,7 +28507,7 @@ class HostageAnimateState : HostageState  (size L 132, W 132)
   L108   W108   int        m_sequenceCount                int
   L112   W112   int        m_currentSequence              int
   L116   W116   int        m_performance                  enum PerformanceType
-  L120   W120   int        m_isHolding                    _Bool
+  L120   W120   bool       m_isHolding                    _Bool
   L124   W124   struct:CountdownTimer m_holdTimer                    class CountdownTimer
 
 class HostageEscapeLookAroundState : HostageState  (size L 20, W 20)
@@ -28517,23 +28517,23 @@ class HostageEscapeState : HostageState  (size L 100, W 100)
   L12    W12    struct:HostageEscapeToCoverState m_toCoverState                 class HostageEscapeToCoverState
   L52    W52    struct:HostageEscapeLookAroundState m_lookAroundState              class HostageEscapeLookAroundState
   L72    W72    struct:HostageStateMachine m_behavior                     class HostageStateMachine
-  L88    W88    int        m_canEscape                    _Bool
+  L88    W88    bool       m_canEscape                    _Bool
   L92    W92    struct:CountdownTimer m_runTimer                     class CountdownTimer
 
 class HostageEscapeToCoverState : HostageState  (size L 40, W 40)
   L12    W12    vec        m_rescueGoal                   class Vector
   L24    W24    vec        m_spot                         class Vector
-  L36    W36    int        m_canEscape                    _Bool
+  L36    W36    bool       m_canEscape                    _Bool
 
 class HostageFollowState : HostageState  (size L 76, W 76)
   L12    W12    ehandle    m_leader                       class EntityHandle<class CBasePlayer>
   L20    W20    vec        m_lastLeaderPos                class Vector
-  L32    W32    int        m_isWaiting                    _Bool
+  L32    W32    bool       m_isWaiting                    _Bool
   L36    W36    float      m_stopRange                    float
   L40    W40    struct:CountdownTimer m_makeWayTimer                 class CountdownTimer
   L48    W48    struct:CountdownTimer m_impatientTimer               class CountdownTimer
   L56    W56    struct:CountdownTimer m_repathTimer                  class CountdownTimer
-  L64    W64    int        m_isWaitingForFriend           _Bool
+  L64    W64    bool       m_isWaitingForFriend           _Bool
   L68    W68    struct:CountdownTimer m_waitForFriendTimer           class CountdownTimer
 
 class HostageIdleState : HostageState  (size L 72, W 72)
@@ -28544,8 +28544,8 @@ class HostageIdleState : HostageState  (size L 72, W 72)
   L44    W44    struct:CountdownTimer m_askTimer                     class CountdownTimer
   L52    W52    struct:IntervalTimer m_intimidatedTimer             class IntervalTimer
   L56    W56    struct:CountdownTimer m_pleadTimer                   class CountdownTimer
-  L64    W64    int        m_moveState                    enum (unnamed enum at /tmp/rg814/regamedll/dlls/hostage/hostage_states.h:88:2)
-  L68    W68    int        m_mustFlee                     _Bool
+  L64    W64    struct:(unnamed enum at /tmp/rg814/regamedll/dlls/hostage/hostage_states.h:88:2) m_moveState                    enum (unnamed enum at /tmp/rg814/regamedll/dlls/hostage/hostage_states.h:88:2)
+  L68    W68    bool       m_mustFlee                     _Bool
 
 class HuntState : BotState  (size L 8, W 8)
   L4     W4     ptr        m_huntArea                     CNavArea *
@@ -28577,17 +28577,17 @@ class ItemInfo  (size L 44, W 44)
 class MoveToState : BotState  (size L 24, W 24)
   L4     W4     vec        m_goalPosition                 class Vector
   L16    W16    int        m_routeType                    RouteType
-  L20    W20    int        m_radioedPlan                  _Bool
-  L21    W21    int        m_askedForCover                _Bool
+  L20    W20    bool       m_radioedPlan                  _Bool
+  L21    W21    bool       m_askedForCover                _Bool
 
 class PlaceDirectory  (size L 12, W 12)
-  L0     W0     int        m_directory                    class std::vector<unsigned int>
+  L0     W0     struct:std::vector<unsigned int> m_directory                    class std::vector<unsigned int>
 
 class PlayerMovementVersion  (size L 8, W 8)
-  L0     W0     int        major                          uint8_t
-  L1     W1     int        minor                          uint8_t
-  L2     W2     int        patch                          uint8_t
-  L4     W4     int        u32                            uint32_t
+  L0     W0     byte       major                          uint8_t
+  L1     W1     byte       minor                          uint8_t
+  L2     W2     byte       patch                          uint8_t
+  L4     W4     uint       u32                            uint32_t
 
 class RebuyStruct  (size L 40, W 40)
   L0     W0     int        m_primaryWeapon                int
@@ -28634,8 +28634,8 @@ class UseEntityState : BotState  (size L 12, W 12)
   L4     W4     ehandle    m_entity                       class EntityHandle<>
 
 class Vector2D  (size L 8, W 8)
-  L0     W0     int        x                              vec_t
-  L4     W4     int        y                              vec_t
+  L0     W0     float      x                              vec_t
+  L4     W4     float      y                              vec_t
 
 class dynpitchvol  (size L 100, W 100)
   L0     W0     int        preset                         int
@@ -28869,58 +28869,58 @@ class usercmd_s  (size L 52, W 52)
   EngCheckParm                      (address: run codex_research on your server)
 
 =================================== GAME DLL API (DLL_FUNCTIONS / NEW_DLL_FUNCTIONS, codex.dllfunc) =====================================
-  GameInit                           F76E86E0 +10C6E0
-  Spawn                              F76C3100 +0E7100
-  Think                              F76C0650 +0E4650
-  Use                                F76C05F0 +0E45F0
-  Touch                              F76C0590 +0E4590
-  Blocked                            F76C06D0 +0E46D0
-  KeyValue                           F76C2460 +0E6460
-  Save                               F76C0B90 +0E4B90
-  Restore                            F76C3F20 +0E7F20
-  SetAbsBox                          F76C3440 +0E7440
-  SaveWriteFields                    F76C0CA0 +0E4CA0
-  SaveReadFields                     F76C0D20 +0E4D20
-  SaveGlobalState                    F7738CE0 +15CCE0
-  RestoreGlobalState                 F7738D70 +15CD70
-  ResetGlobalState                   F7738DC0 +15CDC0
-  ClientConnect                      F76C9000 +0ED000
-  ClientDisconnect                   F76C9050 +0ED050
-  ClientKill                         F76C9180 +0ED180
-  ClientPutInServer                  F76CF560 +0F3560
-  ClientCommand                      F76D36A0 +0F76A0
-  ClientUserInfoChanged              F76CAE70 +0EEE70
-  ServerActivate                     F76CB0A0 +0EF0A0
-  ServerDeactivate                   F76CB010 +0EF010
-  PlayerPreThink                     F76CB240 +0EF240
-  PlayerPostThink                    F76CB280 +0EF280
-  StartFrame                         F76CB320 +0EF320
-  ParmsNewLevel                      F76CB2C0 +0EF2C0
-  ParmsChangeLevel                   F76CB2D0 +0EF2D0
-  GetGameDescription                 F76CC990 +0F0990
-  PlayerCustomization                F76CC9F0 +0F09F0
-  SpectatorConnect                   F76CCAA0 +0F0AA0
-  SpectatorDisconnect                F76CCAE0 +0F0AE0
-  SpectatorThink                     F76CCB20 +0F0B20
-  Sys_Error                          F76CC9E0 +0F09E0
-  PM_Move                            F77F73D0 +21B3D0
-  PM_Init                            F77F74D0 +21B4D0
-  PM_FindTextureType                 F77F0120 +214120
-  SetupVisibility                    F76CCB60 +0F0B60
-  UpdateClientData                   F76CDF50 +0F1F50
-  AddToFullPack                      F76CCE40 +0F0E40
-  CreateBaseline                     F76CD570 +0F1570
-  RegisterEncoders                   F76CDC90 +0F1C90
-  GetWeaponData                      F76CDD10 +0F1D10
-  CmdStart                           F76CE450 +0F2450
-  CmdEnd                             F76CE4F0 +0F24F0
-  ConnectionlessPacket               F76CE5E0 +0F25E0
-  GetHullBounds                      F76CE5F0 +0F25F0
-  CreateInstancedBaselines           F76CE740 +0F2740
-  InconsistentFile                   F76CE750 +0F2750
-  AllowLagCompensation               F76CE7D0 +0F27D0
-  OnFreeEntPrivateData               F76C38F0 +0E78F0
-  GameShutdown                       F76C1720 +0E5720
+  GameInit                           F76DA6E0 +10C6E0
+  Spawn                              F76B5100 +0E7100
+  Think                              F76B2650 +0E4650
+  Use                                F76B25F0 +0E45F0
+  Touch                              F76B2590 +0E4590
+  Blocked                            F76B26D0 +0E46D0
+  KeyValue                           F76B4460 +0E6460
+  Save                               F76B2B90 +0E4B90
+  Restore                            F76B5F20 +0E7F20
+  SetAbsBox                          F76B5440 +0E7440
+  SaveWriteFields                    F76B2CA0 +0E4CA0
+  SaveReadFields                     F76B2D20 +0E4D20
+  SaveGlobalState                    F772ACE0 +15CCE0
+  RestoreGlobalState                 F772AD70 +15CD70
+  ResetGlobalState                   F772ADC0 +15CDC0
+  ClientConnect                      F76BB000 +0ED000
+  ClientDisconnect                   F76BB050 +0ED050
+  ClientKill                         F76BB180 +0ED180
+  ClientPutInServer                  F76C1560 +0F3560
+  ClientCommand                      F76C56A0 +0F76A0
+  ClientUserInfoChanged              F76BCE70 +0EEE70
+  ServerActivate                     F76BD0A0 +0EF0A0
+  ServerDeactivate                   F76BD010 +0EF010
+  PlayerPreThink                     F76BD240 +0EF240
+  PlayerPostThink                    F76BD280 +0EF280
+  StartFrame                         F76BD320 +0EF320
+  ParmsNewLevel                      F76BD2C0 +0EF2C0
+  ParmsChangeLevel                   F76BD2D0 +0EF2D0
+  GetGameDescription                 F76BE990 +0F0990
+  PlayerCustomization                F76BE9F0 +0F09F0
+  SpectatorConnect                   F76BEAA0 +0F0AA0
+  SpectatorDisconnect                F76BEAE0 +0F0AE0
+  SpectatorThink                     F76BEB20 +0F0B20
+  Sys_Error                          F76BE9E0 +0F09E0
+  PM_Move                            F77E93D0 +21B3D0
+  PM_Init                            F77E94D0 +21B4D0
+  PM_FindTextureType                 F77E2120 +214120
+  SetupVisibility                    F76BEB60 +0F0B60
+  UpdateClientData                   F76BFF50 +0F1F50
+  AddToFullPack                      F76BEE40 +0F0E40
+  CreateBaseline                     F76BF570 +0F1570
+  RegisterEncoders                   F76BFC90 +0F1C90
+  GetWeaponData                      F76BFD10 +0F1D10
+  CmdStart                           F76C0450 +0F2450
+  CmdEnd                             F76C04F0 +0F24F0
+  ConnectionlessPacket               F76C05E0 +0F25E0
+  GetHullBounds                      F76C05F0 +0F25F0
+  CreateInstancedBaselines           F76C0740 +0F2740
+  InconsistentFile                   F76C0750 +0F2750
+  AllowLagCompensation               F76C07D0 +0F27D0
+  OnFreeEntPrivateData               F76B58F0 +0E78F0
+  GameShutdown                       F76B3720 +0E5720
   ShouldCollide                      NULL 
   CvarValue                          NULL 
   CvarValue2                         NULL 
