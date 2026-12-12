@@ -1,0 +1,1289 @@
+{
+ "functions": {
+  "xmod.register": {
+   "sig": "xmod.register(name, version, author)",
+   "doc": "Names your plugin. Put it on the first line of every plugin; `xmod plugins` shows it.",
+   "pkg": "core",
+   "example": "xmod.register(\"My Plugin\", \"1.0\", \"me\")"
+  },
+  "xmod.on": {
+   "sig": "xmod.on(event, fn [, priority])",
+   "doc": "Runs `fn` every time `event` happens: engine events (`client_putinserver`, `chat`...), `message:<Name>`, `ham:<func>:<class>[:post]`, `reapi:<Hook>[:post]`, `codex:<Name>`, Nexus events or your own. Return `true` to block (where the event allows it). Higher priority runs first.",
+   "pkg": "core",
+   "example": "xmod.on(\"client_putinserver\", function(id)\n  xmod.msg.chat(id, \"{g}Welcome{y}, \" .. xmod.player.name(id))\nend)"
+  },
+  "xmod.off": {
+   "sig": "xmod.off(event, fn)",
+   "doc": "Removes a handler added with `xmod.on` (pass the same function).",
+   "pkg": "core"
+  },
+  "xmod.emit": {
+   "sig": "xmod.emit(event, ...) → nil|true|false",
+   "doc": "Fires your own event so other plugins can listen with `xmod.on`.",
+   "pkg": "core",
+   "example": "xmod.emit(\"level_up\", id, new_level)"
+  },
+  "xmod.export": {
+   "sig": "xmod.export(name, fn)",
+   "doc": "Makes a function callable by other plugins with `xmod.call(name, ...)`.",
+   "pkg": "core",
+   "example": "xmod.export(\"myshop.give\", function(id, item) ... end)"
+  },
+  "xmod.call": {
+   "sig": "xmod.call(name, ...) → results",
+   "doc": "Calls a function another plugin exported with `xmod.export`.",
+   "pkg": "core",
+   "example": "local ok = xmod.call(\"myshop.give\", id, \"armor\")"
+  },
+  "xmod.log": {
+   "sig": "xmod.log(text)",
+   "doc": "Writes a line to the server log (with your plugin's name).",
+   "pkg": "core",
+   "example": "xmod.log(\"round started\")"
+  },
+  "xmod.error": {
+   "sig": "xmod.error(text)",
+   "doc": "Logs an error (console, Metamod log and data/xmod_errors.log) without stopping your plugin.",
+   "pkg": "core"
+  },
+  "xmod.server_print": {
+   "sig": "xmod.server_print(text)",
+   "doc": "Prints to the server console.",
+   "pkg": "core"
+  },
+  "xmod.exec": {
+   "sig": "xmod.exec(command)",
+   "doc": "Runs a server console command.",
+   "pkg": "core",
+   "example": "xmod.exec(\"mp_restartgame 1\")"
+  },
+  "xmod.map": {
+   "sig": "xmod.map() → string",
+   "doc": "Name of the current map.",
+   "pkg": "core",
+   "example": "if xmod.map() == \"de_dust2\" then ... end"
+  },
+  "xmod.maxplayers": {
+   "sig": "xmod.maxplayers() → int",
+   "doc": "Number of player slots (players are ids 1..maxplayers).",
+   "pkg": "core"
+  },
+  "xmod.time": {
+   "sig": "xmod.time() → seconds",
+   "doc": "Seconds since the map started (float).",
+   "pkg": "core"
+  },
+  "xmod.flags": {
+   "sig": "xmod.flags(\"abc\") → bitmask",
+   "doc": "Converts access letters into a bitmask.",
+   "pkg": "core"
+  },
+  "xmod.player.connected": {
+   "sig": "xmod.player.connected(id) → bool",
+   "doc": "true if a player is connected on this slot (safe to call with any number).",
+   "pkg": "core",
+   "example": "if xmod.player.connected(id) then ... end"
+  },
+  "xmod.player.ingame": {
+   "sig": "xmod.player.ingame(id) → bool",
+   "doc": "true once the player is fully in the game.",
+   "pkg": "core"
+  },
+  "xmod.player.alive": {
+   "sig": "xmod.player.alive(id) → bool",
+   "doc": "true if the player is alive.",
+   "pkg": "core",
+   "example": "if xmod.player.alive(id) then xmod.player.set_health(id, 100) end"
+  },
+  "xmod.player.all": {
+   "sig": "xmod.player.all() → {ids}",
+   "doc": "List of the ids of all in-game players.",
+   "pkg": "core",
+   "example": "for _, id in ipairs(xmod.player.all()) do\n  xmod.msg.chat(id, \"Hello!\")\nend"
+  },
+  "xmod.player.name": {
+   "sig": "xmod.player.name(id) → string",
+   "doc": "The player's name.",
+   "pkg": "core"
+  },
+  "xmod.player.steamid": {
+   "sig": "xmod.player.steamid(id) → string",
+   "doc": "SteamID (\"STEAM_0:1:123\"); bots get \"BOT\". Use it as the key for saved data.",
+   "pkg": "core",
+   "example": "v:set(xmod.player.steamid(id), data)"
+  },
+  "xmod.player.ip": {
+   "sig": "xmod.player.ip(id) → \"a.b.c.d:port\"",
+   "doc": "The player's IP address and port.",
+   "pkg": "core"
+  },
+  "xmod.player.userid": {
+   "sig": "xmod.player.userid(id) → int",
+   "doc": "The #userid shown in `status`.",
+   "pkg": "core"
+  },
+  "xmod.player.is_bot": {
+   "sig": "xmod.player.is_bot(id) → bool",
+   "doc": "true for bots.",
+   "pkg": "core"
+  },
+  "xmod.player.team": {
+   "sig": "xmod.player.team(id) → 0|1|2|3",
+   "doc": "Team: 0 unassigned, 1 T, 2 CT, 3 spectator (also `xmod.TEAM_T`, `xmod.TEAM_CT`...).",
+   "pkg": "core",
+   "example": "if xmod.player.team(id) == xmod.TEAM_CT then ... end"
+  },
+  "xmod.player.set_team": {
+   "sig": "xmod.player.set_team(id, team)",
+   "doc": "Moves the player to team 1 (T), 2 (CT) or 3 (spectator).",
+   "pkg": "core"
+  },
+  "xmod.player.health": {
+   "sig": "xmod.player.health(id) → number",
+   "doc": "Current HP.",
+   "pkg": "core",
+   "example": "xmod.msg.chat(id, \"HP: \" .. xmod.player.health(id))"
+  },
+  "xmod.player.set_health": {
+   "sig": "xmod.player.set_health(id, hp)",
+   "doc": "Sets the player's HP.",
+   "pkg": "core",
+   "example": "xmod.player.set_health(id, 200)"
+  },
+  "xmod.player.armor": {
+   "sig": "xmod.player.armor(id) → number",
+   "doc": "Current armor.",
+   "pkg": "core"
+  },
+  "xmod.player.set_armor": {
+   "sig": "xmod.player.set_armor(id, armor)",
+   "doc": "Sets the armor value.",
+   "pkg": "core"
+  },
+  "xmod.player.frags": {
+   "sig": "xmod.player.frags(id) → int",
+   "doc": "Kills (score).",
+   "pkg": "core"
+  },
+  "xmod.player.set_frags": {
+   "sig": "xmod.player.set_frags(id, frags)",
+   "doc": "Sets the score.",
+   "pkg": "core"
+  },
+  "xmod.player.money": {
+   "sig": "xmod.player.money(id) → int",
+   "doc": "Money (0–16000).",
+   "pkg": "core",
+   "example": "if xmod.player.money(id) < 3000 then return end"
+  },
+  "xmod.player.set_money": {
+   "sig": "xmod.player.set_money(id, money [, update_hud=1])",
+   "doc": "Sets money and updates the money HUD.",
+   "pkg": "core",
+   "example": "xmod.player.set_money(id, xmod.player.money(id) + 500)"
+  },
+  "xmod.player.origin": {
+   "sig": "xmod.player.origin(id) → x, y, z",
+   "doc": "Position in the world.",
+   "pkg": "core",
+   "example": "local x, y, z = xmod.player.origin(id)"
+  },
+  "xmod.player.set_origin": {
+   "sig": "xmod.player.set_origin(id, x, y, z)",
+   "doc": "Teleports the player.",
+   "pkg": "core"
+  },
+  "xmod.player.velocity": {
+   "sig": "xmod.player.velocity(id) → x, y, z",
+   "doc": "Speed vector.",
+   "pkg": "core"
+  },
+  "xmod.player.set_velocity": {
+   "sig": "xmod.player.set_velocity(id, x, y, z)",
+   "doc": "Changes the speed (e.g. a jump pad).",
+   "pkg": "core",
+   "example": "local vx, vy = xmod.player.velocity(id)\nxmod.player.set_velocity(id, vx, vy, 600)"
+  },
+  "xmod.player.view_angles": {
+   "sig": "xmod.player.view_angles(id) → pitch, yaw, roll",
+   "doc": "Where the player looks.",
+   "pkg": "core"
+  },
+  "xmod.player.ping": {
+   "sig": "xmod.player.ping(id) → ping, loss",
+   "doc": "Ping in ms and packet loss.",
+   "pkg": "core"
+  },
+  "xmod.player.kill": {
+   "sig": "xmod.player.kill(id)",
+   "doc": "Kills the player (like slay).",
+   "pkg": "core"
+  },
+  "xmod.player.kick": {
+   "sig": "xmod.player.kick(id [, reason])",
+   "doc": "Kicks the player with an optional reason.",
+   "pkg": "core",
+   "example": "xmod.player.kick(id, \"AFK\")"
+  },
+  "xmod.player.give_item": {
+   "sig": "xmod.player.give_item(id, \"weapon_ak47\") → bool",
+   "doc": "Gives a weapon, item or ammo (weapon_*, item_*, ammo_*).",
+   "pkg": "core",
+   "example": "xmod.player.give_item(id, \"weapon_deagle\")\nxmod.player.give_item(id, \"item_assaultsuit\")"
+  },
+  "xmod.player.strip_weapons": {
+   "sig": "xmod.player.strip_weapons(id)",
+   "doc": "Removes every weapon and item (give weapon_knife back yourself).",
+   "pkg": "core"
+  },
+  "xmod.player.access": {
+   "sig": "xmod.player.access(id) → bitmask",
+   "doc": "The player's admin flags.",
+   "pkg": "core"
+  },
+  "xmod.player.has_access": {
+   "sig": "xmod.player.has_access(id, \"flags\") → bool",
+   "doc": "true if the player has ALL the given access letters (from users.ini).",
+   "pkg": "core",
+   "example": "if not xmod.player.has_access(id, \"d\") then return end"
+  },
+  "xmod.player.find": {
+   "sig": "xmod.player.find(key) → id, hits",
+   "doc": "Finds a player by part of the name, #userid or SteamID. `hits == 1` means a unique match.",
+   "pkg": "core"
+  },
+  "xmod.player.data": {
+   "sig": "xmod.player.data(id) → table",
+   "doc": "A table just for your plugin and this player, cleared when they leave.",
+   "pkg": "core",
+   "example": "local d = xmod.player.data(id)\nd.kills = (d.kills or 0) + 1"
+  },
+  "xmod.player.infokey": {
+   "sig": "xmod.player.infokey(id, key) → string",
+   "doc": "Reads a setinfo key (e.g. \"_pw\", \"model\").",
+   "pkg": "core"
+  },
+  "xmod.ent.create": {
+   "sig": "xmod.ent.create(classname) → ent|0",
+   "doc": "Creates an entity (0 if it failed). Set its model/origin/size, then `xmod.ent.spawn`.",
+   "pkg": "core",
+   "example": "local e = xmod.ent.create(\"info_target\")\nxmod.ent.set_model(e, \"models/w_backpack.mdl\")\nxmod.ent.set_origin(e, x, y, z)"
+  },
+  "xmod.ent.remove": {
+   "sig": "xmod.ent.remove(ent)",
+   "doc": "Deletes an entity (not players).",
+   "pkg": "core"
+  },
+  "xmod.ent.valid": {
+   "sig": "xmod.ent.valid(ent) → bool",
+   "doc": "true if the entity exists.",
+   "pkg": "core"
+  },
+  "xmod.ent.classname": {
+   "sig": "xmod.ent.classname(ent) → string",
+   "doc": "The entity's class (\"player\", \"weapon_ak47\", \"func_door\"...).",
+   "pkg": "core"
+  },
+  "xmod.ent.find": {
+   "sig": "xmod.ent.find(start, value [, field=\"classname\"]) → ent|0",
+   "doc": "Finds the next entity after `start` whose field equals value. Start with 0 and loop.",
+   "pkg": "core",
+   "example": "local e = xmod.ent.find(0, \"func_breakable\")\nwhile e > 0 do\n  -- ...\n  e = xmod.ent.find(e, \"func_breakable\")\nend"
+  },
+  "xmod.ent.find_sphere": {
+   "sig": "xmod.ent.find_sphere(x, y, z, radius) → {ents}",
+   "doc": "All entities inside a sphere.",
+   "pkg": "core"
+  },
+  "xmod.ent.get": {
+   "sig": "xmod.ent.get(ent, field) → value",
+   "doc": "Reads an entity field (health, gravity, origin, model, owner...). Vectors return 3 numbers.",
+   "pkg": "core",
+   "example": "local g = xmod.ent.get(id, \"gravity\")"
+  },
+  "xmod.ent.set": {
+   "sig": "xmod.ent.set(ent, field, value [, y, z])",
+   "doc": "Writes an entity field.",
+   "pkg": "core",
+   "example": "xmod.ent.set(id, \"gravity\", 0.5)\nxmod.ent.set(id, \"rendermode\", xmod.RENDER_TRANSALPHA)"
+  },
+  "xmod.ent.set_model": {
+   "sig": "xmod.ent.set_model(ent, path)",
+   "doc": "Sets the model (precache it first in the `precache` event).",
+   "pkg": "core"
+  },
+  "xmod.ent.set_origin": {
+   "sig": "xmod.ent.set_origin(ent, x, y, z)",
+   "doc": "Moves the entity.",
+   "pkg": "core"
+  },
+  "xmod.ent.set_size": {
+   "sig": "xmod.ent.set_size(ent, minx, miny, minz, maxx, maxy, maxz)",
+   "doc": "Sets the bounding box.",
+   "pkg": "core"
+  },
+  "xmod.ent.spawn": {
+   "sig": "xmod.ent.spawn(ent)",
+   "doc": "Calls the entity's Spawn (after create + settings).",
+   "pkg": "core"
+  },
+  "xmod.msg.chat": {
+   "sig": "xmod.msg.chat(id|0, text [, sender])",
+   "doc": "Coloured chat message. id 0 = everybody. Colours: {g} green, {t} team, {y} default, {red} {blue} {grey}; also ^4 ^3 ^1 and !g !t !y.",
+   "pkg": "core",
+   "example": "xmod.msg.chat(0, \"{g}[Server]{y} Round {t}\" .. n .. \"{y} started\")"
+  },
+  "xmod.msg.print": {
+   "sig": "xmod.msg.print(id|0, \"console\"|\"center\"|\"chat\", text)",
+   "doc": "Prints a plain message in the console, the centre of the screen or the chat.",
+   "pkg": "core",
+   "example": "xmod.msg.print(id, \"center\", \"Go go go!\")"
+  },
+  "xmod.msg.hud": {
+   "sig": "xmod.msg.hud(id|0, text, {r, g, b, x, y, hold, fadein, fadeout, channel, effect})",
+   "doc": "HUD message. x/y −1 = centred, hold = seconds on screen.",
+   "pkg": "core",
+   "example": "xmod.msg.hud(id, \"LEVEL UP!\", { r = 255, g = 200, b = 0, x = -1, y = 0.3, hold = 3 })"
+  },
+  "xmod.msg.fade": {
+   "sig": "xmod.msg.fade(id|0, seconds, hold, flags, r, g, b, a)",
+   "doc": "Screen fade (flash, blind, damage effect).",
+   "pkg": "core"
+  },
+  "xmod.msg.shake": {
+   "sig": "xmod.msg.shake(id|0, amplitude, seconds, frequency)",
+   "doc": "Shakes the screen.",
+   "pkg": "core"
+  },
+  "xmod.msg.block": {
+   "sig": "xmod.msg.block(name, true|false)",
+   "doc": "Stops a user message from being sent at all.",
+   "pkg": "core",
+   "example": "xmod.msg.block(\"HostagePos\", true)"
+  },
+  "xmod.msg.begin": {
+   "sig": "xmod.msg.begin(dest, name_or_id [, x, y, z [, ent]])",
+   "doc": "Starts a raw message; write values with byte/short/long/coord/string/entity, then `finish()`.",
+   "pkg": "core"
+  },
+  "xmod.cmd.say": {
+   "sig": "xmod.cmd.say(trigger, flags, fn(id, args) [, description])",
+   "doc": "A chat command (\"/shop\"). flags = admin letters needed (\"\" = everybody). Return false to let the text also appear in chat.",
+   "pkg": "core",
+   "example": "xmod.cmd.say(\"/hp\", \"\", function(id, args)\n  xmod.msg.chat(id, \"You have \" .. xmod.player.health(id) .. \" HP\")\nend, \"shows your HP\")"
+  },
+  "xmod.cmd.client": {
+   "sig": "xmod.cmd.client(name, flags, fn(id, args) [, description])",
+   "doc": "A console command typed by players.",
+   "pkg": "core",
+   "example": "xmod.cmd.client(\"say_hello\", \"\", function(id, args) ... end)"
+  },
+  "xmod.cmd.server": {
+   "sig": "xmod.cmd.server(name, fn(args) [, description])",
+   "doc": "A server console / rcon command.",
+   "pkg": "core",
+   "example": "xmod.cmd.server(\"my_reload\", function(args) xmod.log(\"reloaded\") end)"
+  },
+  "xmod.cvar.create": {
+   "sig": "xmod.cvar.create(name, default [, flags])",
+   "doc": "Creates a cvar (does nothing if it already exists). Read it in the `config` event.",
+   "pkg": "core",
+   "example": "xmod.cvar.create(\"myplugin_bonus\", \"500\")"
+  },
+  "xmod.cvar.get": {
+   "sig": "xmod.cvar.get(name) → string",
+   "doc": "Value as text.",
+   "pkg": "core"
+  },
+  "xmod.cvar.num": {
+   "sig": "xmod.cvar.num(name) → number",
+   "doc": "Value as a number.",
+   "pkg": "core",
+   "example": "local bonus = xmod.cvar.num(\"myplugin_bonus\")"
+  },
+  "xmod.cvar.int": {
+   "sig": "xmod.cvar.int(name) → integer",
+   "doc": "Value as an integer.",
+   "pkg": "core"
+  },
+  "xmod.cvar.set": {
+   "sig": "xmod.cvar.set(name, value)",
+   "doc": "Changes a cvar.",
+   "pkg": "core"
+  },
+  "xmod.cvar.watch": {
+   "sig": "xmod.cvar.watch(name, fn(name, old, new))",
+   "doc": "Calls fn when the cvar changes.",
+   "pkg": "core"
+  },
+  "xmod.timer.after": {
+   "sig": "xmod.timer.after(seconds, fn, ...) → timer_id",
+   "doc": "Runs fn once after some seconds (like set_task). Extra args are passed to fn. Check the player is still connected inside!",
+   "pkg": "core",
+   "example": "xmod.timer.after(3, function(pid)\n  if xmod.player.connected(pid) then xmod.msg.chat(pid, \"Hi!\") end\nend, id)"
+  },
+  "xmod.timer.every": {
+   "sig": "xmod.timer.every(seconds, fn, ...) → timer_id",
+   "doc": "Runs fn repeatedly. Return false from fn to stop it.",
+   "pkg": "core",
+   "example": "xmod.timer.every(60, function()\n  xmod.msg.chat(0, \"{g}Visit our site!\")\nend)"
+  },
+  "xmod.timer.times": {
+   "sig": "xmod.timer.times(count, seconds, fn, ...) → timer_id",
+   "doc": "Runs fn `count` times.",
+   "pkg": "core"
+  },
+  "xmod.timer.cancel": {
+   "sig": "xmod.timer.cancel(timer_id)",
+   "doc": "Stops a timer.",
+   "pkg": "core"
+  },
+  "xmod.vault.open": {
+   "sig": "xmod.vault.open(name) → vault",
+   "doc": "Opens (or creates) a saved store, like nVault but values can be tables. Use v:get / v:set / v:incr / v:each / v:prune.",
+   "pkg": "core",
+   "example": "local v = xmod.vault.open(\"ranks\")\nv:set(xmod.player.steamid(id), { level = 7, xp = 1234 })\nlocal data = v:get(xmod.player.steamid(id), {})"
+  },
+  "xmod.kv.get": {
+   "sig": "xmod.kv.get(store, key [, default]) → string",
+   "doc": "Simple string key-value storage.",
+   "pkg": "core"
+  },
+  "xmod.kv.set": {
+   "sig": "xmod.kv.set(store, key, value)",
+   "doc": "Saves a string value.",
+   "pkg": "core"
+  },
+  "xmod.fs.read": {
+   "sig": "xmod.fs.read(path) → string|nil",
+   "doc": "Reads a file under addons/xmod/ (configs, data).",
+   "pkg": "core",
+   "example": "local txt = xmod.fs.read(\"configs/myplugin.txt\")"
+  },
+  "xmod.fs.write": {
+   "sig": "xmod.fs.write(path, text [, append])",
+   "doc": "Writes a file (only inside data/ and configs/).",
+   "pkg": "core"
+  },
+  "xmod.precache.model": {
+   "sig": "xmod.precache.model(path) → index",
+   "doc": "Precaches a model. Only inside xmod.on(\"precache\"). A missing file returns 0 instead of crashing.",
+   "pkg": "core",
+   "example": "xmod.on(\"precache\", function()\n  xmod.precache.model(\"models/myplugin/crate.mdl\")\nend)"
+  },
+  "xmod.precache.sound": {
+   "sig": "xmod.precache.sound(path) → index",
+   "doc": "Precaches a sound (path below sound/). Only inside the precache event.",
+   "pkg": "core"
+  },
+  "xmod.precache.generic": {
+   "sig": "xmod.precache.generic(path) → index",
+   "doc": "Precaches any file so clients download it.",
+   "pkg": "core"
+  },
+  "xmod.sound.emit": {
+   "sig": "xmod.sound.emit(ent, channel, sample [, volume, attenuation, flags, pitch])",
+   "doc": "Plays a sound from an entity.",
+   "pkg": "core",
+   "example": "xmod.sound.emit(id, xmod.sound.CHAN_ITEM, \"items/gunpickup2.wav\")"
+  },
+  "xmod.trace.line": {
+   "sig": "xmod.trace.line(x1, y1, z1, x2, y2, z2 [, flags [, ignore]]) → result",
+   "doc": "Traces a line; result has fraction, ent, x, y, z, nx, ny, nz.",
+   "pkg": "core"
+  },
+  "xmod.hook.set_arg": {
+   "sig": "xmod.hook.set_arg(n, value)",
+   "doc": "In a Ham / ReAPI / Codex pre-hook: changes argument n (1 = first after `this`).",
+   "pkg": "core",
+   "example": "xmod.on(\"ham:takedamage:player\", function(victim, inflictor, attacker, dmg, bits)\n  xmod.hook.set_arg(3, dmg * 2)\nend)"
+  },
+  "xmod.reapi.available": {
+   "sig": "xmod.reapi.available() → bool",
+   "doc": "true when ReGameDLL is loaded (reapi:* events work).",
+   "pkg": "core"
+  },
+  "xmod.ext.available": {
+   "sig": "xmod.ext.available(name) → bool",
+   "doc": "true if an extension (query, codex, mc, physics, bot) is loaded.",
+   "pkg": "core",
+   "example": "if xmod.ext.available(\"query\") then ... end"
+  },
+  "N.has": {
+   "sig": "N.has(id) → bool",
+   "doc": "true if the player has the Nexus client ready.",
+   "pkg": "nexus"
+  },
+  "N.on_ready": {
+   "sig": "N.on_ready(fn(id, info))",
+   "doc": "Runs when a player's Nexus client is ready (every map). Build your HUD here.",
+   "pkg": "nexus",
+   "example": "N.on_ready(function(id)\n  N.text(id, \"hud.hello\", { text = \"Hello!\", x = 0.5, y = 0.1, anchor = \"top\", color = \"gold\" })\nend)"
+  },
+  "N.text": {
+   "sig": "N.text(id, name, props)",
+   "doc": "Creates/updates a text element. Props: text, x, y, px, py, anchor, color, scale, shadow, outline, layer, markup...",
+   "pkg": "nexus",
+   "example": "N.text(id, \"hud.lvl\", { anchor = \"bottomleft\", px = 20, py = -40, text = \"Level 1\", color = \"gold\", shadow = true })"
+  },
+  "N.rect": {
+   "sig": "N.rect(id, name, props)",
+   "doc": "Creates/updates a rectangle (pw/ph or w/h size, color, outline + color2 border).",
+   "pkg": "nexus",
+   "example": "N.rect(id, \"hud.bg\", { anchor = \"bottomleft\", px = 10, py = -10, pw = 220, ph = 40, color = {0, 0, 0, 160} })"
+  },
+  "N.bar": {
+   "sig": "N.bar(id, name, props)",
+   "doc": "Creates/updates a progress bar (value 0..1, color, color2 = track).",
+   "pkg": "nexus",
+   "example": "N.bar(id, \"hud.xp\", { anchor = \"bottomleft\", px = 20, py = -20, pw = 200, ph = 6, value = 0.4, color = \"#4CE06A\" })"
+  },
+  "N.image": {
+   "sig": "N.image(id, name, props)",
+   "doc": "Creates/updates an image (png/tga/bmp/jpg under the game folder).",
+   "pkg": "nexus"
+  },
+  "N.set": {
+   "sig": "N.set(id, name, props)",
+   "doc": "Changes only the given properties of an element.",
+   "pkg": "nexus",
+   "example": "N.set(id, \"hud.lvl\", { text = \"Level \" .. lvl })"
+  },
+  "N.anim": {
+   "sig": "N.anim(id, name, {prop = value, time, ease})",
+   "doc": "Animates properties smoothly on the client (move, fade, scale, bar value).",
+   "pkg": "nexus",
+   "example": "N.anim(id, \"hud.xp\", { value = 0.8, time = 0.4 })"
+  },
+  "N.remove": {
+   "sig": "N.remove(id, name)",
+   "doc": "Deletes an element.",
+   "pkg": "nexus"
+  },
+  "N.clear": {
+   "sig": "N.clear(id [, group])",
+   "doc": "Deletes all elements (or one group).",
+   "pkg": "nexus"
+  },
+  "N.menu": {
+   "sig": "N.menu(id, {title, items, on_select, cursor})",
+   "doc": "A mouse menu; players without Nexus get a classic menu with the same callback.",
+   "pkg": "nexus",
+   "example": "N.menu(id, { title = \"Shop\", cursor = true,\n  items = { {\"AK-47\", \"ak\"}, {\"Armor\", \"armor\"} },\n  on_select = function(p, label, value) ... end })"
+  },
+  "N.toast": {
+   "sig": "N.toast(id, text [, {time=3, color, y, scale, markup, box}])",
+   "doc": "A message that slides in and fades out.",
+   "pkg": "nexus",
+   "example": "N.toast(id, \"Achievement unlocked!\")"
+  },
+  "N.float_text": {
+   "sig": "N.float_text(id, {x, y, z}, text [, {color, time=1, rise=40, scale, maxdist}])",
+   "doc": "Text that rises and fades at a world position (damage numbers).",
+   "pkg": "nexus"
+  },
+  "N.bind": {
+   "sig": "N.bind(id, key, fn(id, keynum, down) [, block])",
+   "doc": "Reacts to a key without the player binding it (F1-F12, letters, MOUSE4...).",
+   "pkg": "nexus",
+   "example": "N.bind(id, \"F3\", function(p, k, down) if down then N.toast(p, \"F3!\") end end, true)"
+  },
+  "N.cursor": {
+   "sig": "N.cursor(id, on)",
+   "doc": "Shows / hides the mouse cursor (for clickable elements).",
+   "pkg": "nexus"
+  },
+  "N.shape": {
+   "sig": "N.shape(id|0, name, {type, ...})",
+   "doc": "3D lines, boxes, circles, cylinders in the world (zones, lasers, markers).",
+   "pkg": "nexus",
+   "example": "N.shape(0, \"zone\", { type = \"circle\", center = {x, y, z}, radius = 150, color = {255, 60, 40, 200}, pulse = true, life = 10 })"
+  },
+  "N.light": {
+   "sig": "N.light(id, name, {pos | ent, offset, radius=200, color, life})",
+   "doc": "A coloured dynamic light.",
+   "pkg": "nexus"
+  },
+  "N.fov": {
+   "sig": "N.fov(id, fov [, seconds=0.25])",
+   "doc": "Smooth zoom; N.fov(id, 0) restores.",
+   "pkg": "nexus"
+  },
+  "N.shake": {
+   "sig": "N.shake(id [, degrees=2, frequency=12, seconds=0.8])",
+   "doc": "Camera shake.",
+   "pkg": "nexus"
+  },
+  "N.glow": {
+   "sig": "N.glow(viewer, ent [, color [, thickness=20]])",
+   "doc": "A glowing outline around an entity, seen only by this player; N.glow(viewer, ent) removes it.",
+   "pkg": "nexus"
+  },
+  "N.music": {
+   "sig": "N.music(id, path [, loop])",
+   "doc": "Plays MP3 music for one player; N.music(id) stops it.",
+   "pkg": "nexus"
+  },
+  "N.open_url": {
+   "sig": "N.open_url(id, url)",
+   "doc": "Asks the player to open an https link (they must confirm).",
+   "pkg": "nexus"
+  },
+  "N.lua.file": {
+   "sig": "N.lua.file(name, path) → slot",
+   "doc": "Sends a client script from addons/xmod/client/<path> to every Nexus player; it runs on their PC.",
+   "pkg": "nexus",
+   "example": "N.lua.file(\"myhud\", \"myplugin/hud.lua\")"
+  },
+  "N.lua.add": {
+   "sig": "N.lua.add(name, source) → slot",
+   "doc": "Sends Lua source code as a client script.",
+   "pkg": "nexus"
+  },
+  "N.lua.lib": {
+   "sig": "N.lua.lib(\"ui\") → slot",
+   "doc": "Sends a shipped client library (e.g. ui: windows, buttons, lists).",
+   "pkg": "nexus"
+  },
+  "N.lua.send": {
+   "sig": "N.lua.send(id|0, name, value) → count",
+   "doc": "Sends a value to client scripts (received with nx.receive).",
+   "pkg": "nexus",
+   "example": "N.lua.send(id, \"hp\", xmod.player.health(id))"
+  },
+  "N.lua.on": {
+   "sig": "N.lua.on(name, fn(id, value))",
+   "doc": "Receives values a client script sent with nx.send. Validate everything!",
+   "pkg": "nexus",
+   "example": "N.lua.on(\"buy\", function(id, item)\n  if xmod.player.money(id) >= 1000 then ... end\nend)"
+  },
+  "nx.on": {
+   "sig": "nx.on(event, fn)",
+   "doc": "Client events: frame(dt), draw(w, h), draw3d(), resize, key(k, down, binding), char, mouse(btn, down, x, y), unload.",
+   "pkg": "nexusscript",
+   "example": "nx.on(\"draw\", function(w, h)\n  draw.text(20, 20, \"Hello from the client!\")\nend)"
+  },
+  "nx.receive": {
+   "sig": "nx.receive(name, fn(value))",
+   "doc": "Receives values the server sends with N.lua.send.",
+   "pkg": "nexusscript",
+   "example": "nx.receive(\"hp\", function(v) hp = v end)"
+  },
+  "nx.send": {
+   "sig": "nx.send(name, value) → bool",
+   "doc": "Sends a value to the server (N.lua.on). Rate limited: 20/s, 4 KB/s.",
+   "pkg": "nexusscript"
+  },
+  "nx.timer": {
+   "sig": "nx.timer(seconds, fn) → id",
+   "doc": "Runs fn once later.",
+   "pkg": "nexusscript"
+  },
+  "nx.every": {
+   "sig": "nx.every(seconds, fn) → id",
+   "doc": "Runs fn repeatedly.",
+   "pkg": "nexusscript"
+  },
+  "nx.time": {
+   "sig": "nx.time() → seconds",
+   "doc": "High-resolution time.",
+   "pkg": "nexusscript"
+  },
+  "nx.screen": {
+   "sig": "nx.screen() → w, h, unit",
+   "doc": "Screen size.",
+   "pkg": "nexusscript"
+  },
+  "draw.rect": {
+   "sig": "draw.rect(x, y, w, h, colour)",
+   "doc": "Filled rectangle (only inside nx.on(\"draw\")).",
+   "pkg": "nexusscript",
+   "example": "draw.rect(20, 20, 200, 30, {0, 0, 0, 160})"
+  },
+  "draw.rounded": {
+   "sig": "draw.rounded(x, y, w, h, radius, colour)",
+   "doc": "Rectangle with rounded corners.",
+   "pkg": "nexusscript"
+  },
+  "draw.outline": {
+   "sig": "draw.outline(x, y, w, h, colour [, thickness])",
+   "doc": "Rectangle border.",
+   "pkg": "nexusscript"
+  },
+  "draw.gradient": {
+   "sig": "draw.gradient(x, y, w, h, colour1, colour2 [, horizontal])",
+   "doc": "Gradient rectangle.",
+   "pkg": "nexusscript"
+  },
+  "draw.circle": {
+   "sig": "draw.circle(x, y, r, colour [, {fill, width, segments, from, to}])",
+   "doc": "Circle or arc.",
+   "pkg": "nexusscript"
+  },
+  "draw.line": {
+   "sig": "draw.line(x1, y1, x2, y2, colour [, width])",
+   "doc": "Line.",
+   "pkg": "nexusscript"
+  },
+  "draw.text": {
+   "sig": "draw.text(x, y, text [, {size, color, align, valign, shadow, outline}])",
+   "doc": "Text. align: left/center/right; valign: top/middle/bottom.",
+   "pkg": "nexusscript",
+   "example": "draw.text(w / 2, 40, \"Round 3\", { size = 22, align = \"center\", shadow = true })"
+  },
+  "draw.text_size": {
+   "sig": "draw.text_size(text [, size [, markup]]) → w, h",
+   "doc": "Measures text.",
+   "pkg": "nexusscript"
+  },
+  "draw.image": {
+   "sig": "draw.image(path, x, y [, w, h [, {color, angle, additive}]])",
+   "doc": "Draws an image.",
+   "pkg": "nexusscript"
+  },
+  "draw3d.line": {
+   "sig": "draw3d.line(a, b, colour [, width])",
+   "doc": "A line in the world (only inside nx.on(\"draw3d\")).",
+   "pkg": "nexusscript"
+  },
+  "draw3d.box": {
+   "sig": "draw3d.box(mins, maxs, colour [, {fill, xray, width}])",
+   "doc": "A box in the world.",
+   "pkg": "nexusscript"
+  },
+  "view.w2s": {
+   "sig": "view.w2s(x, y, z) → sx, sy | nil",
+   "doc": "World position to screen position (nil if behind you).",
+   "pkg": "nexusscript"
+  },
+  "storage.get": {
+   "sig": "storage.get(key) → value",
+   "doc": "Reads a value saved on the player's PC for this server.",
+   "pkg": "nexusscript"
+  },
+  "storage.set": {
+   "sig": "storage.set(key, value)",
+   "doc": "Saves a value on the player's PC (64 KB per server).",
+   "pkg": "nexusscript"
+  },
+  "cx.ready": {
+   "sig": "cx.ready(fn)",
+   "doc": "Runs fn when Codex is ready (now, or when the map starts). Put every Codex call inside.",
+   "pkg": "codex",
+   "example": "local cx = require(\"codex\")\ncx.ready(function()\n  cx.define({ ... })\nend)"
+  },
+  "cx.define": {
+   "sig": "cx.define({ Name = {conv, this, args, ret, vindex|symbol|sig|xref ...} })",
+   "doc": "Defines native functions by name (several at once).",
+   "pkg": "codex",
+   "example": "cx.define({ Player_Jump = { conv = \"thiscall\", this = \"entity\", vindex = 76, args = {}, ret = \"void\" } })"
+  },
+  "cx.hook": {
+   "sig": "cx.hook(name [, {class = \"player\"}])",
+   "doc": "Hooks a defined function; handle it with xmod.on(\"codex:<name>\", fn). With class = vtable hook.",
+   "pkg": "codex",
+   "example": "cx.hook(\"Player_Jump\", { class = \"player\" })\nxmod.on(\"codex:Player_Jump\", function(id) ... end)"
+  },
+  "cx.try": {
+   "sig": "cx.try(name, ...) → ok, result|err",
+   "doc": "Calls a native function safely (a crash becomes an error).",
+   "pkg": "codex",
+   "example": "local ok, err = cx.try(\"Player_RoundRespawn\", id)"
+  },
+  "cx.field": {
+   "sig": "cx.field(id, \"m_name\" [, index]) → value",
+   "doc": "Reads any ReGameDLL member variable by name, on Linux and Windows (1,805 fields).",
+   "pkg": "codex",
+   "example": "local team = cx.field(id, \"m_iTeam\")\nlocal kit = cx.field(id, \"m_bHasDefuser\")"
+  },
+  "cx.set_field": {
+   "sig": "cx.set_field(id, \"m_name\", value [, index])",
+   "doc": "Writes a member variable by name.",
+   "pkg": "codex",
+   "example": "cx.set_field(id, \"m_iAccount\", 16000)"
+  },
+  "cx.field_info": {
+   "sig": "cx.field_info(id|class, name) → info",
+   "doc": "Class, type and Linux/Windows offset of a field.",
+   "pkg": "codex"
+  },
+  "cx.field_list": {
+   "sig": "cx.field_list(class|id) → {fields}",
+   "doc": "Every field of a class (inherited first).",
+   "pkg": "codex"
+  },
+  "cx.class_of": {
+   "sig": "cx.class_of(id) → \"CBasePlayer\"",
+   "doc": "C++ class of an entity.",
+   "pkg": "codex"
+  },
+  "codex.func": {
+   "sig": "codex.func{ name, module, conv, this, args, ret, symbol|sig|xref|vindex }",
+   "doc": "Defines one native function.",
+   "pkg": "codex",
+   "example": "xmod.codex.func{ name = \"GR_CheckWin\", module = \"game\", conv = \"thiscall\", this = \"ptr\", vindex = 67, ret = \"void\" }"
+  },
+  "codex.call": {
+   "sig": "codex.call(name, ...) → result",
+   "doc": "Calls a defined native function.",
+   "pkg": "codex"
+  },
+  "codex.hook": {
+   "sig": "codex.hook(name [, opts])",
+   "doc": "Hooks a defined native function.",
+   "pkg": "codex"
+  },
+  "MC.teams.define": {
+   "sig": "MC.teams.define { {key, name, cs, color}, ... }",
+   "doc": "Your own teams on top of the CS teams (cs = 1 T or 2 CT).",
+   "pkg": "mc"
+  },
+  "MC.npc.register": {
+   "sig": "MC.npc.register(name, {model, team, health, speed, attack, reward})",
+   "doc": "Defines an NPC type.",
+   "pkg": "mc"
+  },
+  "MC.npc.spawn": {
+   "sig": "MC.npc.spawn(name, x, y, z [, yaw]) → ent",
+   "doc": "Spawns an NPC.",
+   "pkg": "mc"
+  },
+  "MC.round.on": {
+   "sig": "MC.round.on(\"new\"|\"start\"|\"end\", fn)",
+   "doc": "Round events.",
+   "pkg": "mc"
+  },
+  "MC.round.win_check": {
+   "sig": "MC.round.win_check(fn() → team_key|nil)",
+   "doc": "Your own round win rule.",
+   "pkg": "mc"
+  },
+  "MC.weapons.register": {
+   "sig": "MC.weapons.register(name, {base, name, v_model, p_model, w_model, damage, clip, ammo, rate, sound, cost})",
+   "doc": "A custom weapon (WeaponMod style).",
+   "pkg": "mc"
+  },
+  "MC.spawns.random": {
+   "sig": "MC.spawns.random(\"t\"|\"ct\") → x, y, z, yaw",
+   "doc": "A random spawn point.",
+   "pkg": "mc"
+  },
+  "P.prop": {
+   "sig": "P.prop(model, {x, y, z} [, {mass, ...}]) → body",
+   "doc": "A physics object from a .mdl (box fitted to the model). Precache the model with P.want first.",
+   "pkg": "physics",
+   "example": "local b = P.prop(\"models/w_backpack.mdl\", { x, y, z + 30 }, { mass = 15 })\nb:push(0, 0, 300)"
+  },
+  "P.want": {
+   "sig": "P.want(model)",
+   "doc": "Precaches a model you will spawn (call at the top level of your plugin).",
+   "pkg": "physics"
+  },
+  "P.aim": {
+   "sig": "P.aim(id, distance) → hit|nil",
+   "doc": "What the player looks at (hit.pos, hit.body...).",
+   "pkg": "physics"
+  },
+  "P.gravgun": {
+   "sig": "P.gravgun([opts])",
+   "doc": "Enables the gravity gun (knife: right click grab, left click throw).",
+   "pkg": "physics"
+  },
+  "P.on": {
+   "sig": "P.on(event, fn)",
+   "doc": "Physics events (\"ready\" every map, contacts...).",
+   "pkg": "physics"
+  },
+  "P.from_entity": {
+   "sig": "P.from_entity(ent, opts) → body",
+   "doc": "Turns a brush entity of the map (func_breakable...) into a physics object.",
+   "pkg": "physics"
+  },
+  "xmod.query.open": {
+   "sig": "xmod.query.open(profile, fn(err, db))",
+   "doc": "Opens a database profile from configs/query.ini ([db:NAME]). Async.",
+   "pkg": "query",
+   "example": "xmod.query.open(\"main\", function(err, db)\n  if err then return xmod.error(err) end\n  -- use db\nend)"
+  },
+  "xmod.query.exec": {
+   "sig": "xmod.query.exec(db, sql [, {params}], fn(err, res))",
+   "doc": "Runs SQL with ? placeholders (safe). res.rows[1].column, res.affected, res.insert_id.",
+   "pkg": "query",
+   "example": "xmod.query.exec(db, \"SELECT points FROM pts WHERE steamid = ?\", { xmod.player.steamid(id) }, function(err, res)\n  if err then return end\n  local pts = res.rows[1] and res.rows[1].points or 0\nend)"
+  },
+  "xmod.query.http_get": {
+   "sig": "xmod.query.http_get(url [, {timeout, headers}], fn(err, res))",
+   "doc": "HTTP(S) GET; res.status, res.body, res.headers.",
+   "pkg": "query",
+   "example": "xmod.query.http_get(\"https://example.com/motd.txt\", { timeout = 5 }, function(err, r)\n  if not err and r.status == 200 then xmod.log(r.body) end\nend)"
+  },
+  "xmod.query.http_post": {
+   "sig": "xmod.query.http_post(url, body [, opts], fn(err, res))",
+   "doc": "HTTP(S) POST.",
+   "pkg": "query"
+  },
+  "T.load": {
+   "sig": "T.load(name [, file]) → dictionary",
+   "doc": "Loads lang/<name>.txt (AMXX dictionary format). Use the result: tr(id, KEY, ...) gives the text in the player's language, tr:chat(id|0, KEY, ...) sends it.",
+   "pkg": "lib",
+   "example": "local T = require(\"translator\")\nlocal tr = T.load(\"myplugin\")\ntr:chat(id, \"WELCOME\", xmod.player.name(id))"
+  },
+  "T.lang": {
+   "sig": "T.lang(id) → code",
+   "doc": "The language code of a player (\"en\", \"ro\"...).",
+   "pkg": "lib"
+  },
+  "T.set_lang": {
+   "sig": "T.set_lang(id, code [, save = true]) → bool",
+   "doc": "Changes a player's language (fires the lang_changed event).",
+   "pkg": "lib"
+  },
+  "T.menu": {
+   "sig": "T.menu(id)",
+   "doc": "Opens the language menu for a player (same as say /lang).",
+   "pkg": "lib"
+  },
+  "T.t": {
+   "sig": "T.t(id, key, ...) → text",
+   "doc": "Looks a key up in every dictionary (common first).",
+   "pkg": "lib"
+  },
+  "U.cmd": {
+   "sig": "U.cmd(name, flags, fn(id, args), description)",
+   "doc": "Registers an admin command as xmod_<name> and amx_<name> (client + server console). id = 0 for the server console.",
+   "pkg": "lib",
+   "example": "U.cmd(\"hp\", \"e\", function(id, args)\n  local list = U.target(id, args[1], { multi = true })\n  ...\nend, \"<target> <hp> - set HP\")"
+  },
+  "U.target": {
+   "sig": "U.target(caller, arg [, {multi, alive, dead, nobots, self}]) → list | nil, err",
+   "doc": "Finds target players from text (name part, #userid, STEAM_, @all @t @ct @alive @dead @bots @me). Respects immunity.",
+   "pkg": "lib"
+  },
+  "U.target1": {
+   "sig": "U.target1(caller, arg [, opts]) → id | nil, err",
+   "doc": "Like U.target but exactly one player.",
+   "pkg": "lib"
+  },
+  "U.reply": {
+   "sig": "U.reply(id, text)",
+   "doc": "Replies in the console of the caller (or the server console for id 0).",
+   "pkg": "lib"
+  },
+  "U.say": {
+   "sig": "U.say(text)",
+   "doc": "Chat message to everybody.",
+   "pkg": "lib"
+  },
+  "U.activity": {
+   "sig": "U.activity(admin, text)",
+   "doc": "Shows an admin action (respects xmod_show_activity).",
+   "pkg": "lib"
+  },
+  "U.split": {
+   "sig": "U.split(s, sep) → {parts}",
+   "doc": "Splits a string.",
+   "pkg": "lib"
+  },
+  "U.trim": {
+   "sig": "U.trim(s) → string",
+   "doc": "Removes spaces at both ends.",
+   "pkg": "lib"
+  },
+  "U.clamp": {
+   "sig": "U.clamp(v, lo, hi) → number",
+   "doc": "Limits a number.",
+   "pkg": "lib"
+  },
+  "U.fmt_time": {
+   "sig": "U.fmt_time(seconds) → \"m:ss\"",
+   "doc": "Formats a time.",
+   "pkg": "lib"
+  },
+  "U.each_player": {
+   "sig": "U.each_player(fn(id))",
+   "doc": "Calls fn for every in-game player.",
+   "pkg": "lib"
+  },
+  "U.count_humans": {
+   "sig": "U.count_humans() → int",
+   "doc": "Number of human players.",
+   "pkg": "lib"
+  },
+  "U.is_admin": {
+   "sig": "U.is_admin(id) → bool",
+   "doc": "true for admins.",
+   "pkg": "lib"
+  },
+  "U.timeleft": {
+   "sig": "U.timeleft() → seconds|nil",
+   "doc": "Time left on the map.",
+   "pkg": "lib"
+  },
+  "menu.show": {
+   "sig": "menu.show(id, {title, items = {{\"Label\", value}, ...}, on_select = fn(id, label, value), timeout})",
+   "doc": "A paged menu (7 items per page, 8 next, 9 back, 0 exit).",
+   "pkg": "lib",
+   "example": "local menu = require(\"menu\")\nmenu.show(id, { title = \"Shop\",\n  items = { {\"Health (+50)\", \"hp\"}, {\"Armor\", \"armor\"} },\n  on_select = function(id, label, value) ... end })"
+  },
+  "menu.close": {
+   "sig": "menu.close(id)",
+   "doc": "Closes the menu.",
+   "pkg": "lib"
+  },
+  "menu.is_open": {
+   "sig": "menu.is_open(id) → bool",
+   "doc": "true while a menu is open.",
+   "pkg": "lib"
+  },
+  "vote.start": {
+   "sig": "vote.start{title, options = {...}, time = 15, voters = fn(id), on_done = fn(winner, counts, total)} → true | false, reason",
+   "doc": "Starts a vote.",
+   "pkg": "lib"
+  },
+  "vote.running": {
+   "sig": "vote.running() → bool",
+   "doc": "A vote is in progress.",
+   "pkg": "lib"
+  },
+  "json.encode": {
+   "sig": "json.encode(value [, pretty]) → string",
+   "doc": "Table to JSON text.",
+   "pkg": "lib"
+  },
+  "json.decode": {
+   "sig": "json.decode(text) → value | nil, err",
+   "doc": "JSON text to a table.",
+   "pkg": "lib"
+  }
+ },
+ "namespaces": {
+  "xmod": "The xmod API: everything a plugin can do on the server.",
+  "xmod.player": "Players: name, team, health, money, position, kick, give items...",
+  "xmod.ent": "Entities: create, find, read and write fields.",
+  "xmod.msg": "Messages: coloured chat, HUD, centre print, screen fade/shake, raw user messages.",
+  "xmod.cmd": "Commands: chat (/shop), console and server commands.",
+  "xmod.cvar": "Cvars: create, read, change, watch.",
+  "xmod.timer": "Timers: after / every / times (like set_task).",
+  "xmod.vault": "Saved data with tables (nVault replacement).",
+  "xmod.kv": "Simple string key-value storage.",
+  "xmod.fs": "Read/write files in addons/xmod/data and configs.",
+  "xmod.precache": "Precache models, sounds and files (only in the precache event).",
+  "xmod.trace": "Trace lines and hulls in the world.",
+  "xmod.query": "Async SQL (SQLite/MySQL), HTTP(S), TCP, UDP, DNS (xmod_query extension).",
+  "xmod.codex": "Codex: call / hook / patch native game functions.",
+  "xmod.mc": "ModCreator native layer (use MC = require(\"modcreator\")).",
+  "xmod.physics": "xmod_physics native layer (use P = require(\"physics\")).",
+  "xmod.bot": "xbots extension: bot control and navigation.",
+  "xmod.nexus": "Nexus raw API (use N = require(\"nexus\")).",
+  "N": "Nexus: HUDs, mouse menus, 3D shapes, lights, camera, client scripts.",
+  "N.lua": "NexusScript: send Lua scripts that run on the player's PC.",
+  "cx": "Codex helper library: require(\"codex\").",
+  "MC": "ModCreator: whole mods (teams, NPCs, rounds, objectives, weapons).",
+  "P": "Physics library: require(\"physics\").",
+  "nx": "NexusScript client core (runs on the player's PC).",
+  "draw": "NexusScript 2D drawing (inside nx.on(\"draw\")).",
+  "draw3d": "NexusScript 3D drawing (inside nx.on(\"draw3d\"))."
+ },
+ "messages": [
+  "AmmoPickup",
+  "AmmoX",
+  "ArmorType",
+  "BarTime",
+  "BarTime2",
+  "Battery",
+  "BombDrop",
+  "BombPickup",
+  "BotProgress",
+  "BotVoice",
+  "Brass",
+  "BuyClose",
+  "ClCorpse",
+  "Crosshair",
+  "CurWeapon",
+  "CZCareer",
+  "CZCareerHUD",
+  "Damage",
+  "DeathMsg",
+  "Fog",
+  "ForceCam",
+  "Geiger",
+  "HideWeapon",
+  "HLTV",
+  "HostageK",
+  "HostagePos",
+  "InitHUD",
+  "ItemPickup",
+  "ItemStatus",
+  "Location",
+  "Money",
+  "MOTD",
+  "NVGToggle",
+  "ReceiveW",
+  "ReqState",
+  "ResetHUD",
+  "RoundTime",
+  "SayText",
+  "ScoreAttrib",
+  "ScoreInfo",
+  "ScreenFade",
+  "ScreenShake",
+  "SecAmmoVal",
+  "SendAudio",
+  "ServerName",
+  "SetFOV",
+  "ShadowIdx",
+  "ShowMenu",
+  "ShowTimer",
+  "SpecHealth",
+  "SpecHealth2",
+  "Spectator",
+  "StatusIcon",
+  "StatusText",
+  "StatusValue",
+  "TaskTime",
+  "TeamInfo",
+  "TeamScore",
+  "TextMsg",
+  "Train",
+  "TutorClose",
+  "TutorLine",
+  "TutorState",
+  "TutorText",
+  "VGUIMenu",
+  "ViewMode",
+  "VoiceMask",
+  "WeaponList",
+  "WeapPickup"
+ ],
+ "classnames": [
+  "player",
+  "worldspawn",
+  "info_target",
+  "info_player_start",
+  "info_player_deathmatch",
+  "weaponbox",
+  "armoury_entity",
+  "grenade",
+  "hostage_entity",
+  "func_door",
+  "func_door_rotating",
+  "func_breakable",
+  "func_wall",
+  "func_button",
+  "func_bomb_target",
+  "func_buyzone",
+  "func_hostage_rescue",
+  "func_vehicle",
+  "func_tracktrain",
+  "trigger_hurt",
+  "trigger_multiple",
+  "trigger_push",
+  "env_sprite",
+  "env_beam",
+  "env_explosion",
+  "ambient_generic",
+  "light",
+  "weapon_knife",
+  "weapon_glock18",
+  "weapon_usp",
+  "weapon_p228",
+  "weapon_deagle",
+  "weapon_elite",
+  "weapon_fiveseven",
+  "weapon_m3",
+  "weapon_xm1014",
+  "weapon_mac10",
+  "weapon_tmp",
+  "weapon_mp5navy",
+  "weapon_ump45",
+  "weapon_p90",
+  "weapon_galil",
+  "weapon_famas",
+  "weapon_ak47",
+  "weapon_m4a1",
+  "weapon_sg552",
+  "weapon_aug",
+  "weapon_scout",
+  "weapon_awp",
+  "weapon_g3sg1",
+  "weapon_sg550",
+  "weapon_m249",
+  "weapon_hegrenade",
+  "weapon_flashbang",
+  "weapon_smokegrenade",
+  "weapon_c4",
+  "weapon_shield",
+  "item_kevlar",
+  "item_assaultsuit",
+  "item_thighpack",
+  "item_longjump",
+  "item_battery",
+  "item_healthkit"
+ ],
+ "libraries": {
+  "util": {
+   "alias": "U",
+   "doc": "Helpers: targets (@all @t @ct), admin commands (U.cmd adds amx_ + xmod_), activity, logging."
+  },
+  "menu": {
+   "alias": "menu",
+   "doc": "Paged menus: require(\"menu\").show(id, {title, items, on_select})."
+  },
+  "vote": {
+   "alias": "vote",
+   "doc": "Votes with options and results."
+  },
+  "json": {
+   "alias": "json",
+   "doc": "json.encode(table) / json.decode(text)."
+  },
+  "query": {
+   "alias": "Q",
+   "doc": "Friendly wrapper over xmod.query."
+  },
+  "nexus": {
+   "alias": "N",
+   "doc": "Nexus: HUDs, menus, effects, client scripts."
+  },
+  "metalog": {
+   "alias": "ML",
+   "doc": "Debug + logging to Markdown files in data/logs/."
+  },
+  "translator": {
+   "alias": "T",
+   "doc": "Multi-language texts in the AMXX dictionary format (say /lang)."
+  },
+  "codex": {
+   "alias": "cx",
+   "doc": "Codex helpers: define, hook, try, field..."
+  },
+  "modcreator": {
+   "alias": "MC",
+   "doc": "ModCreator: whole mods in Lua."
+  },
+  "physics": {
+   "alias": "P",
+   "doc": "xmod_physics: objects, joints, cars, gravity gun."
+  }
+ },
+ "events": [
+  {
+   "name": "codex:<Name>",
+   "args": "args of the native function",
+   "doc": "A function hooked with cx.hook / codex.hook (pre). Add :post for after.",
+   "pkg": "codex"
+  },
+  {
+   "name": "nexus_ready",
+   "args": "id, info",
+   "doc": "The player's Nexus client is ready.",
+   "pkg": "nexus"
+  },
+  {
+   "name": "nexus_lua_msg",
+   "args": "id, name, value",
+   "doc": "A client script sent a value (nx.send).",
+   "pkg": "nexus"
+  }
+ ]
+}

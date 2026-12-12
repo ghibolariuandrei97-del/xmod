@@ -1,0 +1,39 @@
+xmod Studio 1.0 - editorul pentru pluginuri xmod
+=================================================
+
+CUM IL PORNESTI
+1. Dezarhiveaza zip-ul oriunde (de ex. pe Desktop).
+2. Dublu-click pe "xmod Studio.exe".
+   - Daca Windows zice "Windows protected your PC": apasa "More info" -> "Run anyway"
+     (programul nu e semnat digital, de aceea apare mesajul).
+3. Se deschide o fereastra (foloseste Microsoft Edge din Windows 10, nu trebuie instalat nimic).
+   Cand inchizi fereastra, programul se inchide singur.
+
+Merge fara internet. Proiectele tale stau in:  Documente\xmod Studio\projects
+
+CE POTI FACE
+- New (Ctrl+N): plugin nou din 15 sabloane gata facute (comanda de chat, meniu, nivele/XP,
+  HUD Nexus, SQL, Codex, fizica, mod zombie, ModCreator, traduceri...).
+- Scrii cod: apare lista de sugestii, apesi TAB si se completeaza. Cand scrii o functie
+  vezi ce argumente cere. Tii mouse-ul pe o functie si vezi ce face, cu exemplu.
+- Greselile se subliniaza cu ROSU pe loc, cu explicatie in cuvinte simple
+  ("Lipseste un end", "xmod.player.nmae nu exista - ai vrut name?"). Click pe beculet = reparare.
+- Check (F7): verifica toate fisierele proiectului.
+- Test (F5): porneste un server simulat (de_dust2, 3 jucatori, un kill, 2 minute de joc,
+  fiecare comanda rulata) si iti spune ce merge si ce nu, inainte sa pui pluginul pe server.
+  In tab-ul "Joc simulat" vezi exact ce mesaje primesc jucatorii, cu culori.
+- Biblioteca (iconita carte): toate functiile xmod, Nexus, Codex, ModCreator, Physics,
+  evenimente Ham/ReAPI, cu explicatii si exemple + documentatia completa cu cautare.
+- Cautare in tot proiectul (Ctrl+Shift+F), cu inlocuire.
+- Install: in Setari pui folderul serverului (de ex. C:\HLDS\cstrike) si butonul Install copiaza
+  pluginul in addons\xmod\plugins si il adauga in plugins.ini. Apoi "xmod reload" in consola.
+- Tema zi / noapte (iconita soare/luna), romana / engleza (butonul RO/EN).
+- Pe laptop vechi: Setari -> "Mod usor pentru PC-uri vechi".
+
+SCURTATURI
+Ctrl+S salveaza · Ctrl+N plugin nou · Ctrl+O deschide folder · F5 test · F7 verifica
+Ctrl+Shift+F cauta · Ctrl+Shift+L biblioteca · Ctrl+W inchide tab-ul · Ctrl+Space sugestii
+
+DACA CEVA NU MERGE
+- Nu se deschide fereastra: verifica sa ai Microsoft Edge (sau Google Chrome).
+- Jurnal: %LOCALAPPDATA%\xmod Studio\xmod-studio.log
