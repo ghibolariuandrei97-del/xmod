@@ -3847,7 +3847,7 @@ end)
 ```lua
 xmod.cmd.say("/rs", "", function(id)
   xmod.player.set_frags(id, 0)
-  xmod.mem.set_int(id, 444, 0, 5)                   -- m_iDeaths
+  xmod.mem.set_int(id, 444, xmod.mem.LINUX_PLAYER, 0)                   -- m_iDeaths
   xmod.msg.chat(id, "{g}[RS] {y}Your score was reset")
 end)
 ```
